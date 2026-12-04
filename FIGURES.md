@@ -1,0 +1,18 @@
+# Released figures
+
+| Panel set | SVG/PDF stem | Evidence or diagram type |
+| --- | --- | --- |
+| Fig. 1 | paired-audit | Business-equivalent routes, matched observation rule, and two native prior-lease conditions |
+| Fig. 2 | management | Online authorization, native enforcement, and independent measurement |
+| Fig. 3 | catalog-cost | Gateway policy encoding, installation and response under load |
+| Fig. 4 | native-binding | Paired native cohort exposure and task time |
+| Fig. 5 | p2-workflows | Application receipts and matched fresh connections after cancellation |
+| Fig. 6 | anytime | Independent pruning-only budget comparison |
+| Fig. S1 | load-retest | Calibration and credential retest |
+| Fig. S2 | retirement | Withdrawal intervals and left-censored bounds |
+| Fig. S3 | budget-sweep | Four-budget solver timing and matched returned costs |
+| Fig. S4 | composition-replay | Contingent service composition replay |
+| Fig. S5 | hybrid-native-tradeoff | Native follow-up selection and verified completion |
+| Fig. S6 | binding-scale | Scale and warm-process bounds |
+| Fig. S7 | queue-budget | Deadline delivery and worker-start queueing |
+| Fig. S8 | lease-reversal | Detailed paired native probe timelines and counts |

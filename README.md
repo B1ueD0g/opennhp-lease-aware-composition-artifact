@@ -1,0 +1,43 @@
+# Lease-Aware Service Composition with Verifiable Network Access Retirement
+
+This reviewer artifact accompanies the IEEE Transactions on Services Computing manuscript. It contains an offline planner and checkpoint verifier, de-identified measurements, released vector figures, and the numeric inputs used to render the plots. The public projections retain the original comparison units, denominators, unresolved observations, and time units.
+
+The OpenNHP and reference-backend measurements were collected in the controlled testbeds described in the paper. Re-tabulation uses recorded observations. Checkpoint replay reconstructs the fixed-stage planning result. Figure regeneration redraws those observations. These procedures run offline.
+
+## Reproduce the core numerical checks
+
+Run from the repository root with Python 3.10 or later. These checks use the standard library.
+
+```sh
+python3 -B reproduce.py
+python3 -B -m unittest -q lease_union.test_solver
+shasum -a 256 -c SHA256SUMS
+```
+
+## Evidence map
+
+| Manuscript topic | Public files | Comparison unit |
+| --- | --- | --- |
+| Catalog granularity and singleton projection | `data/catalog-policy.json`, `data/group-split.json` | Catalog install, scheduled grant, or paired condition |
+| Native physical binding | `data/native-binding.json` | Aligned ticket block. Each ticket has an ordinal within its cohort |
+| Recorded model proposal and live binding | `data/model-binding.json` | Controlled case and arm. The recorded-history variation is benign |
+| Five dependent native reads | `data/native-composition.json` | Complete four-arm block and sensitivity over qualifying positions |
+| Ten-call composition and pruning | `data/depth-binding.json`, `lease_union/solver.py` | Block, arm, and recorded integer checkpoint |
+| Serial solver and scale comparisons | `data/pruning-sweep.json`, `data/serial-matched.json`, `data/four-budget.json` | Layout, method, budget, and repeat. The pruning-only and HiGHS captures are distinct |
+| Deadline behavior | `data/queue.json` | Offered job. Times are relative to scheduled release |
+| Verified retirement bounds | `data/retirement.json` | Paired window. A null lower endpoint marks a left-censored observation |
+| Additional finite checks | `data/certificate-audit.json`, `lease_union/test_solver.py` | Synthetic configuration or stopwatch-free checkpoint replay |
+
+The source digest record contains SHA-256 fingerprints for the frozen inputs used to export the projections. Reviewers can follow the manuscript and supplement to the specific comparison. Endpoint addresses, credentials, raw packet captures, full prompts and tool transcripts, and collection infrastructure are kept out of the public projections.
+
+## Regenerate the figures
+
+Use Matplotlib and NumPy for the 12 empirical figures. DejaVu Sans is bundled with Matplotlib, and Arial can also be used where available. Each command accepts the numeric projection committed here.
+
+```sh
+python3 -B render/render_mainplots.py --data render/mainplots-data.json --output regenerated/main
+python3 -B render/redraw_s1_s4.py --plot-data render/supp-s1-s4-plot-data.json --output regenerated/s1-s4
+python3 -B render/draw_s5_s8.py --plot-data render/s5-s8.json --output regenerated/s5-s8
+```
+
+The two conceptual figures are editable SVG masters in `figures/`. An SVG renderer such as CairoSVG can regenerate them as vector PDFs. Refer to [the figure index](FIGURES.md) for the numbering used in the manuscript.

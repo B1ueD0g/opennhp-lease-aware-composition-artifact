@@ -1,0 +1,611 @@
+{
+  "anytime": {
+    "attempts_per_cell_and_method": 48,
+    "budget_stats": [
+      {
+        "attempts": 576,
+        "budget_ms": 5,
+        "exact_within": 239,
+        "median_gap": 9.0,
+        "method": "common_suffix",
+        "p95_gap": 80
+      },
+      {
+        "attempts": 576,
+        "budget_ms": 5,
+        "exact_within": 177,
+        "median_gap": 17.0,
+        "method": "separable",
+        "p95_gap": 81
+      },
+      {
+        "attempts": 576,
+        "budget_ms": 10,
+        "exact_within": 267,
+        "median_gap": 5.0,
+        "method": "common_suffix",
+        "p95_gap": 79
+      },
+      {
+        "attempts": 576,
+        "budget_ms": 10,
+        "exact_within": 215,
+        "median_gap": 15.0,
+        "method": "separable",
+        "p95_gap": 79
+      },
+      {
+        "attempts": 576,
+        "budget_ms": 25,
+        "exact_within": 318,
+        "median_gap": 0.0,
+        "method": "common_suffix",
+        "p95_gap": 75
+      },
+      {
+        "attempts": 576,
+        "budget_ms": 25,
+        "exact_within": 261,
+        "median_gap": 10.5,
+        "method": "separable",
+        "p95_gap": 79
+      }
+    ],
+    "candidates_per_stage": [
+      4,
+      16,
+      64,
+      128
+    ],
+    "scale_counts_25ms": [
+      [
+        [
+          48,
+          48
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          48,
+          33
+        ]
+      ],
+      [
+        [
+          48,
+          48
+        ],
+        [
+          24,
+          9
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      [
+        [
+          33,
+          33
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          36,
+          30
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    ],
+    "stages": [
+      4,
+      8,
+      16
+    ]
+  },
+  "catalog-cost": {
+    "jobs": 3600,
+    "rows": [
+      {
+        "allow_rules": 128,
+        "catalog_size": 128,
+        "install_ms": {
+          "max": 5.221571,
+          "min": 2.175128,
+          "n": 10,
+          "p50": 2.731395
+        },
+        "rates": {
+          "250": {
+            "p95_per_trace_ms": {
+              "n": 5,
+              "p50": 152.962621
+            }
+          }
+        },
+        "representation": "singleton_objects"
+      },
+      {
+        "allow_rules": 16,
+        "catalog_size": 128,
+        "install_ms": {
+          "max": 2.035916,
+          "min": 0.983962,
+          "n": 10,
+          "p50": 1.2723274999999998
+        },
+        "rates": {
+          "250": {
+            "p95_per_trace_ms": {
+              "n": 5,
+              "p50": 167.691734
+            }
+          }
+        },
+        "representation": "groups_of_eight"
+      },
+      {
+        "allow_rules": 1,
+        "catalog_size": 128,
+        "install_ms": {
+          "max": 1.399698,
+          "min": 0.886227,
+          "n": 10,
+          "p50": 1.2431925
+        },
+        "rates": {
+          "250": {
+            "p95_per_trace_ms": {
+              "n": 5,
+              "p50": 173.507202
+            }
+          }
+        },
+        "representation": "singleton_shared"
+      },
+      {
+        "allow_rules": 1024,
+        "catalog_size": 1024,
+        "install_ms": {
+          "max": 33.489226,
+          "min": 21.267045,
+          "n": 10,
+          "p50": 28.829074
+        },
+        "rates": {
+          "250": {
+            "p95_per_trace_ms": {
+              "n": 5,
+              "p50": 166.375957
+            }
+          }
+        },
+        "representation": "singleton_objects"
+      },
+      {
+        "allow_rules": 128,
+        "catalog_size": 1024,
+        "install_ms": {
+          "max": 4.334906,
+          "min": 2.17567,
+          "n": 10,
+          "p50": 2.646653
+        },
+        "rates": {
+          "250": {
+            "p95_per_trace_ms": {
+              "n": 5,
+              "p50": 158.587917
+            }
+          }
+        },
+        "representation": "groups_of_eight"
+      },
+      {
+        "allow_rules": 1,
+        "catalog_size": 1024,
+        "install_ms": {
+          "max": 1.215357,
+          "min": 0.833076,
+          "n": 10,
+          "p50": 1.0825825
+        },
+        "rates": {
+          "250": {
+            "p95_per_trace_ms": {
+              "n": 5,
+              "p50": 157.555815
+            }
+          }
+        },
+        "representation": "singleton_shared"
+      },
+      {
+        "allow_rules": 4096,
+        "catalog_size": 4096,
+        "install_ms": {
+          "max": 243.768551,
+          "min": 227.445402,
+          "n": 10,
+          "p50": 236.1841745
+        },
+        "rates": {
+          "250": {
+            "p95_per_trace_ms": {
+              "n": 5,
+              "p50": 390.117945
+            }
+          }
+        },
+        "representation": "singleton_objects"
+      },
+      {
+        "allow_rules": 512,
+        "catalog_size": 4096,
+        "install_ms": {
+          "max": 12.347743,
+          "min": 7.800268,
+          "n": 10,
+          "p50": 8.4742105
+        },
+        "rates": {
+          "250": {
+            "p95_per_trace_ms": {
+              "n": 5,
+              "p50": 153.316321
+            }
+          }
+        },
+        "representation": "groups_of_eight"
+      },
+      {
+        "allow_rules": 1,
+        "catalog_size": 4096,
+        "install_ms": {
+          "max": 1.303233,
+          "min": 0.83846,
+          "n": 10,
+          "p50": 1.1513965000000002
+        },
+        "rates": {
+          "250": {
+            "p95_per_trace_ms": {
+              "n": 5,
+              "p50": 162.386129
+            }
+          }
+        },
+        "representation": "singleton_shared"
+      }
+    ],
+    "traces": 90
+  },
+  "native-binding": {
+    "cohorts": {
+      "istio48": {
+        "arm_summary": {
+          "bundle": {
+            "added_total": 240,
+            "completed": 48,
+            "p50_s": 2.140498741
+          },
+          "gated": {
+            "added_total": 368,
+            "completed": 48,
+            "p50_s": 2.345562384
+          },
+          "gated_static": {
+            "added_total": 413,
+            "completed": 48,
+            "p50_s": 2.318790681
+          }
+        },
+        "coverage_by_relative_alignment_bound_ms": {
+          "500": 2880
+        },
+        "direct_minus_gated": {
+          "added_mean_ticket_pooled_bootstrap95": [
+            -3.875,
+            -1.5625
+          ],
+          "mean_added_delta": -2.6666666666666665
+        },
+        "gated_minus_fixed": {
+          "added_mean_ticket_pooled_bootstrap95": [
+            -1.4375,
+            -0.4375
+          ],
+          "mean_added_delta": -0.9375
+        },
+        "tickets": 48
+      },
+      "kubernetes16": {
+        "arm_summary": {
+          "bundle": {
+            "added_total": 80,
+            "completed": 16,
+            "p50_s": 2.135384714
+          },
+          "gated": {
+            "added_total": 42,
+            "completed": 16,
+            "p50_s": 2.3003711455
+          },
+          "gated_static": {
+            "added_total": 61,
+            "completed": 16,
+            "p50_s": 2.282912374
+          }
+        },
+        "coverage_by_relative_alignment_bound_ms": {
+          "500": 960
+        },
+        "direct_minus_gated": {
+          "added_mean_ticket_pooled_bootstrap95": [
+            0.375,
+            3.8125
+          ],
+          "mean_added_delta": 2.375
+        },
+        "gated_minus_fixed": {
+          "added_mean_ticket_pooled_bootstrap95": [
+            -2,
+            -0.375
+          ],
+          "mean_added_delta": -1.1875
+        },
+        "tickets": 16
+      }
+    },
+    "primary_alignment_ms": 500,
+    "resamples": 50000
+  },
+  "p2-workflows": {
+    "application": [
+      {
+        "backend": "nftables",
+        "family": "delegation",
+        "receipts": [
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "backend": "nftables",
+        "family": "diagnostics",
+        "receipts": [
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "backend": "nftables",
+        "family": "knowledge",
+        "receipts": [
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "backend": "nftables",
+        "family": "ledger",
+        "receipts": [
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "backend": "opennhp",
+        "family": "delegation",
+        "receipts": [
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "backend": "opennhp",
+        "family": "diagnostics",
+        "receipts": [
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "backend": "opennhp",
+        "family": "knowledge",
+        "receipts": [
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "backend": "opennhp",
+        "family": "ledger",
+        "receipts": [
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    ],
+    "backends": [
+      [
+        "opennhp",
+        "OpenNHP"
+      ],
+      [
+        "nftables",
+        "nftables"
+      ]
+    ],
+    "families": [
+      [
+        "ledger",
+        "Ledger"
+      ],
+      [
+        "diagnostics",
+        "Operations"
+      ],
+      [
+        "knowledge",
+        "Knowledge"
+      ],
+      [
+        "delegation",
+        "Delegation"
+      ]
+    ],
+    "late_matched_pairs": {
+      "nftables": 22,
+      "opennhp": 22
+    },
+    "network": [
+      {
+        "backend": "nftables",
+        "connected": 0,
+        "linked_denial": 40,
+        "slot_ms": 1050,
+        "unmatched": 0
+      },
+      {
+        "backend": "nftables",
+        "connected": 0,
+        "linked_denial": 39,
+        "slot_ms": 6250,
+        "unmatched": 1
+      },
+      {
+        "backend": "nftables",
+        "connected": 0,
+        "linked_denial": 40,
+        "slot_ms": 7250,
+        "unmatched": 0
+      },
+      {
+        "backend": "opennhp",
+        "connected": 40,
+        "linked_denial": 0,
+        "slot_ms": 1050,
+        "unmatched": 0
+      },
+      {
+        "backend": "opennhp",
+        "connected": 0,
+        "linked_denial": 39,
+        "slot_ms": 6250,
+        "unmatched": 1
+      },
+      {
+        "backend": "opennhp",
+        "connected": 0,
+        "linked_denial": 37,
+        "slot_ms": 7250,
+        "unmatched": 3
+      }
+    ],
+    "nominal_slots_ms": [
+      1050,
+      6250,
+      7250
+    ]
+  },
+  "schema_version": 1
+}

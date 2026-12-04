@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="507.6pt" height="183pt" viewBox="0 0 507.6 183" font-family="Arial, Liberation Sans, sans-serif" role="img">
+<title>Why paired probes change the binding decision</title><desc>Equal service outcomes, matched omission and execution, and a measured OpenNHP reversal.</desc>
+<rect x="0" y="0" width="507.6" height="183" fill="#FFFFFF" stroke-width="0.75" rx="0"/>
+<rect x="5" y="4" width="132" height="153" fill="#FFFFFF" stroke="#DAE4EE" stroke-width="0.7" rx="5"/>
+<rect x="12" y="9" width="12.2" height="12.2" fill="#214FA3" stroke-width="0.75" rx="2.6"/>
+<text x="18.1" y="17.8" font-size="8.1" font-weight="700" fill="#FFFFFF" text-anchor="middle">a</text>
+<text x="29.5" y="18.1" font-size="10" font-weight="700" fill="#14283F" text-anchor="start">Equivalent bindings</text>
+<path d="M 12 24.5 L 130 24.5" stroke="#DAE4EE" stroke-width="0.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="143" y="4" width="174" height="153" fill="#FFFFFF" stroke="#DAE4EE" stroke-width="0.7" rx="5"/>
+<rect x="150" y="9" width="12.2" height="12.2" fill="#007E76" stroke-width="0.75" rx="2.6"/>
+<text x="156.1" y="17.8" font-size="8.1" font-weight="700" fill="#FFFFFF" text-anchor="middle">b</text>
+<text x="167.5" y="18.1" font-size="10" font-weight="700" fill="#14283F" text-anchor="start">Attribute what was added</text>
+<path d="M 150 24.5 L 310 24.5" stroke="#DAE4EE" stroke-width="0.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="323" y="4" width="179" height="153" fill="#FFFFFF" stroke="#DAE4EE" stroke-width="0.7" rx="5"/>
+<rect x="330" y="9" width="12.2" height="12.2" fill="#214FA3" stroke-width="0.75" rx="2.6"/>
+<text x="336.1" y="17.8" font-size="8.1" font-weight="700" fill="#FFFFFF" text-anchor="middle">c</text>
+<text x="347.5" y="18.1" font-size="10" font-weight="700" fill="#14283F" text-anchor="start">Preferred binding reverses</text>
+<path d="M 330 24.5 L 495 24.5" stroke="#DAE4EE" stroke-width="0.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="13" y="37" font-size="8.1" font-weight="700" fill="#506178" text-anchor="start">Task: total for cohort B</text>
+<rect x="12" y="45" width="56" height="48" fill="#EAF1FE" stroke="#DAE4EE" stroke-width="0.65" rx="4"/>
+<g transform="translate(33 49) scale(0.875)" data-icon="report">
+<path d="M3 1.8h7l3 3v9.4H3z M10 1.8v3h3 M5.1 7.1h5.5 M5.1 9.3h5.5 M5.1 11.5h3.5" stroke="#214FA3" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="40" y="76" font-size="9.1" font-weight="700" fill="#214FA3" text-anchor="middle">Report</text>
+<text x="40" y="87" font-size="7.45" font-weight="400" fill="#506178" text-anchor="middle">Returns 7</text>
+<rect x="73" y="45" width="56" height="48" fill="#FBF3E4" stroke="#DAE4EE" stroke-width="0.65" rx="4"/>
+<g transform="translate(94 49) scale(0.875)" data-icon="detail">
+<path d="M2.4 2.3h11.2v11.4H2.4z M2.4 5.8h11.2 M2.4 9.2h11.2 M6.3 5.8v7.9" stroke="#956116" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="101" y="76" font-size="9.1" font-weight="700" fill="#956116" text-anchor="middle">Detail</text>
+<text x="101" y="87" font-size="7.45" font-weight="400" fill="#506178" text-anchor="middle">Returns 3 + 4</text>
+<path d="M 40 93 L 40 100" stroke="#506178" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 101 93 L 101 100" stroke="#506178" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 40 100 L 101 100" stroke="#506178" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 70.5 100 L 70.5 105.9" stroke="#214FA3" stroke-width="0.95" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="70.5,109 68.96,105.5 72.04,105.5" fill="#214FA3" stroke-width="0.8"/>
+<text x="71" y="121" font-size="9" font-weight="700" fill="#14283F" text-anchor="middle">Verified total = 7</text>
+<rect x="12" y="129" width="117" height="20" fill="#F4F8FC" stroke-width="0.75" rx="3"/>
+<text x="70.5" y="142" font-size="7.45" font-weight="700" fill="#506178" text-anchor="middle">ACK alone cannot attribute</text>
+<text x="151" y="37" font-size="8" font-weight="400" fill="#506178" text-anchor="start">Illustration · same endpoint and time</text>
+<text x="230" y="53" font-size="7.7" font-weight="700" fill="#007E76" text-anchor="middle">Already open</text>
+<text x="283" y="53" font-size="7.7" font-weight="700" fill="#BE4F3D" text-anchor="middle">Newly open</text>
+<rect x="150" y="60" width="160" height="18" fill="#F4F8FC" stroke-width="0.75" rx="3"/>
+<text x="154" y="71" font-size="8.2" font-weight="700" fill="#14283F" text-anchor="start">Execution</text>
+<circle cx="230" cy="68" r="4.05" fill="#007E76" stroke-width="0.8"/>
+<path d="M 228 68 l 1.4 1.35 l 2.35 -2.65" stroke="#FFFFFF" stroke-width="1.02" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="278.95" y="63.95" width="8.1" height="8.1" fill="#BE4F3D" stroke-width="0.75" rx="1.35"/>
+<path d="M 281 68 l 1.4 1.35 l 2.35 -2.65" stroke="#FFFFFF" stroke-width="1.02" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="150" y="85" width="160" height="18" fill="#FFFFFF" stroke-width="0.75" rx="3"/>
+<text x="154" y="96" font-size="8.2" font-weight="400" fill="#14283F" text-anchor="start">Omission</text>
+<circle cx="230" cy="93" r="4.05" fill="#007E76" stroke-width="0.8"/>
+<path d="M 228 93 l 1.4 1.35 l 2.35 -2.65" stroke="#FFFFFF" stroke-width="1.02" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="283" cy="93" r="4.05" fill="#FFFFFF" stroke="#506178" stroke-width="0.95"/>
+<path d="M 281.5 91.5 L 284.5 94.5" stroke="#506178" stroke-width="0.95" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 281.5 94.5 L 284.5 91.5" stroke="#506178" stroke-width="0.95" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 151 106 L 310 106" stroke="#DAE4EE" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="209" y="111" width="42" height="16" fill="#EBF7F4" stroke-width="0.75" rx="4"/>
+<text x="230" y="121.6" font-size="8.6" font-weight="700" fill="#007E76" text-anchor="middle">0 added</text>
+<rect x="262" y="111" width="42" height="16" fill="#FCEFEA" stroke-width="0.75" rx="4"/>
+<text x="283" y="121.6" font-size="8.6" font-weight="700" fill="#BE4F3D" text-anchor="middle">1 added</text>
+<text x="151" y="140" font-size="7.55" font-weight="400" fill="#506178" text-anchor="start">Prior lease and intake held fixed</text>
+<text x="151" y="150" font-size="7.55" font-weight="400" fill="#506178" text-anchor="start">Omission skips the tested request</text>
+<text x="331" y="37" font-size="8" font-weight="400" fill="#506178" text-anchor="start">Native OpenNHP · added probe positions</text>
+<path d="M 348 126.0 L 493 126.0" stroke="#DAE4EE" stroke-width="0.72" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="343.5" y="128.6" font-size="7.1" font-weight="400" fill="#506178" text-anchor="end">0</text>
+<path d="M 348 101.1 L 493 101.1" stroke="#DAE4EE" stroke-width="0.72" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.3 2.25"/>
+<text x="343.5" y="103.7" font-size="7.1" font-weight="400" fill="#506178" text-anchor="end">3</text>
+<path d="M 348 76.19999999999999 L 493 76.19999999999999" stroke="#DAE4EE" stroke-width="0.72" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.3 2.25"/>
+<text x="343.5" y="78.8" font-size="7.1" font-weight="400" fill="#506178" text-anchor="end">6</text>
+<path d="M 348 51.3 L 493 51.3" stroke="#DAE4EE" stroke-width="0.72" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.3 2.25"/>
+<text x="343.5" y="53.9" font-size="7.1" font-weight="400" fill="#506178" text-anchor="end">9</text>
+<path d="M 370 101.1 L 466 51.3" stroke="#214FA3" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="370" cy="101.1" r="4.1" fill="#214FA3" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="362" y="104.6" font-size="9.65" font-weight="700" fill="#214FA3" text-anchor="end">3</text>
+<circle cx="466" cy="51.3" r="4.1" fill="#214FA3" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="474" y="54.8" font-size="9.65" font-weight="700" fill="#214FA3" text-anchor="start">9</text>
+<text x="410" y="63.7" font-size="7.7" font-weight="700" fill="#214FA3" text-anchor="middle">Report</text>
+<path d="M 370 51.3 L 466 101.1" stroke="#956116" stroke-width="2.25" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4.4 2.6"/>
+<polygon points="365.6,51.3 370,46.9 374.4,51.3 370,55.7" fill="#956116" stroke-width="0.8"/>
+<text x="362" y="54.8" font-size="9.65" font-weight="700" fill="#956116" text-anchor="end">9</text>
+<polygon points="461.6,101.1 466,96.7 470.4,101.1 466,105.5" fill="#956116" stroke-width="0.8"/>
+<text x="474" y="104.6" font-size="9.65" font-weight="700" fill="#956116" text-anchor="start">3</text>
+<text x="436" y="111.2" font-size="7.7" font-weight="700" fill="#956116" text-anchor="middle">Detail</text>
+<text x="370" y="139" font-size="7.4" font-weight="700" fill="#14283F" text-anchor="middle">Report auxiliary</text>
+<text x="370" y="149" font-size="7.1" font-weight="400" fill="#506178" text-anchor="middle">pre-opened · P06</text>
+<text x="466" y="139" font-size="7.4" font-weight="700" fill="#14283F" text-anchor="middle">Detail auxiliary</text>
+<text x="466" y="149" font-size="7.1" font-weight="400" fill="#506178" text-anchor="middle">pre-opened · P04</text>
+<rect x="5" y="163" width="497" height="15" fill="#F4F8FC" stroke-width="0.75" rx="4"/>
+<circle cx="16" cy="170.5" r="3" fill="#007E76" stroke-width="0.8"/>
+<path d="M 14 170.5 l 1.4 1.35 l 2.35 -2.65" stroke="#FFFFFF" stroke-width="1.02" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="23" y="173.4" font-size="7.4" font-weight="400" fill="#506178" text-anchor="start">Also connected in omission</text>
+<rect x="145" y="167.5" width="6" height="6" fill="#BE4F3D" stroke-width="0.75" rx="1.35"/>
+<path d="M 146 170.5 l 1.4 1.35 l 2.35 -2.65" stroke="#FFFFFF" stroke-width="1.02" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="155" y="173.4" font-size="7.4" font-weight="400" fill="#506178" text-anchor="start">Added connection</text>
+<circle cx="247" cy="170.5" r="3" fill="#FFFFFF" stroke="#506178" stroke-width="0.95"/>
+<path d="M 245.5 169.0 L 248.5 172.0" stroke="#506178" stroke-width="0.95" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 245.5 172.0 L 248.5 169.0" stroke="#506178" stroke-width="0.95" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="254" y="173.4" font-size="7.4" font-weight="400" fill="#506178" text-anchor="start">No connection</text>
+<text x="493" y="173.4" font-size="7.4" font-weight="700" fill="#506178" text-anchor="end">44 matched positions per route and condition</text>
+</svg>

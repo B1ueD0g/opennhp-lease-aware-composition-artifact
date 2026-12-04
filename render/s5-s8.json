@@ -1,0 +1,1962 @@
+{
+  "schema": "tsc-s5-s8-plot-data-v1",
+  "hybrid": {
+    "outcomes": {
+      "hybrid": {
+        "parts": [
+          26,
+          32,
+          0,
+          0
+        ],
+        "calls": 6,
+        "times": [
+          2.170143937,
+          2.175825336,
+          2.179970441,
+          2.183976693,
+          2.184289058,
+          2.189795454,
+          2.193272498,
+          2.193431599,
+          2.196001552,
+          2.197689555,
+          2.203835785,
+          2.204983418,
+          2.20575762,
+          2.207565315,
+          2.211443669,
+          2.214044734,
+          2.216537067,
+          2.219524999,
+          2.225761789,
+          2.346262559,
+          2.44687315,
+          2.499244528,
+          2.519877313,
+          2.565033127,
+          3.248180447,
+          3.270922309,
+          3.273696291,
+          3.277810642,
+          3.28009191,
+          3.282498076,
+          3.284430712,
+          3.286393711,
+          3.291874071,
+          3.300156906,
+          3.303276064,
+          3.303336814,
+          3.30529278,
+          3.307811872,
+          3.310992151,
+          3.312236492,
+          3.314479027,
+          3.316281744,
+          3.317983656,
+          3.32391875,
+          3.324504175,
+          3.325024333,
+          3.325314607,
+          3.328637974,
+          3.343454068,
+          3.348929588,
+          3.358688403,
+          3.361467679,
+          3.392928696,
+          3.398665234,
+          3.403061301,
+          3.989075137,
+          5.66960835,
+          6.82452352
+        ]
+      },
+      "supervised": {
+        "parts": [
+          25,
+          33,
+          0,
+          0
+        ],
+        "calls": 0,
+        "times": [
+          2.173499416,
+          2.178387455,
+          2.181293686,
+          2.185063609,
+          2.186040035,
+          2.187509459,
+          2.187612926,
+          2.187775665,
+          2.188086036,
+          2.18862875,
+          2.189395627,
+          2.193489029,
+          2.193560983,
+          2.197571085,
+          2.203591333,
+          2.205109464,
+          2.210436189,
+          2.211505918,
+          2.211564669,
+          2.214811493,
+          2.215706866,
+          2.217152987,
+          2.230276845,
+          2.234385412,
+          2.254195141,
+          3.25267222,
+          3.264698868,
+          3.273502934,
+          3.279687869,
+          3.280005618,
+          3.284851246,
+          3.288185328,
+          3.28863096,
+          3.291752711,
+          3.295062826,
+          3.295442504,
+          3.296321801,
+          3.296657653,
+          3.297311847,
+          3.297324332,
+          3.297389581,
+          3.298651568,
+          3.301974532,
+          3.303633342,
+          3.305985087,
+          3.310130577,
+          3.312372693,
+          3.313652834,
+          3.313722493,
+          3.325937056,
+          3.330648919,
+          3.344897995,
+          3.355107836,
+          3.365918103,
+          3.384985872,
+          3.386423576,
+          3.415576561,
+          3.517477095
+        ]
+      },
+      "llm": {
+        "parts": [
+          43,
+          9,
+          5,
+          1
+        ],
+        "calls": 57,
+        "times": [
+          2.499958681,
+          3.565943833,
+          3.834829553,
+          3.835541504,
+          3.841211105,
+          3.895768761,
+          3.902326335,
+          3.946211835,
+          4.067614135,
+          4.104893162,
+          4.134025416,
+          4.155309209,
+          4.179631148,
+          4.352788723,
+          5.316479509,
+          5.439911359,
+          5.491311289,
+          5.501805655,
+          5.535862759,
+          5.537732038,
+          5.543847346,
+          5.58178074,
+          5.618069653,
+          5.622451662,
+          5.624883044,
+          5.632182111,
+          5.635786417,
+          5.640274059,
+          5.652350471,
+          5.683584024,
+          5.687528062,
+          5.705023889,
+          5.71179599,
+          5.72332644,
+          5.73051808,
+          5.762896606,
+          5.774331026,
+          5.805351659,
+          5.866818242,
+          5.895474836,
+          5.915073062,
+          5.97004616,
+          5.996123987,
+          6.506862709,
+          6.569744734,
+          6.612538871,
+          6.624575327,
+          6.740864479,
+          6.748874029,
+          6.914314921,
+          7.263100479,
+          7.463676027
+        ]
+      }
+    },
+    "paired_counts": [
+      [
+        -10,
+        1
+      ],
+      [
+        0,
+        54
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "added_totals": [
+      435,
+      440
+    ],
+    "matched": 5410,
+    "mean_elapsed_difference_s": 0.1545421408793103
+  },
+  "scale": {
+    "by_budget_ms": {
+      "10": {
+        "common_suffix": {
+          "exact_within": 18,
+          "late": 366,
+          "feasible_within": 18
+        },
+        "separable": {
+          "exact_within": 8,
+          "late": 376,
+          "feasible_within": 8
+        },
+        "highs": {
+          "exact_within": 0,
+          "late": 384,
+          "feasible_within": 0
+        }
+      },
+      "50": {
+        "common_suffix": {
+          "exact_within": 72,
+          "late": 312,
+          "feasible_within": 72
+        },
+        "separable": {
+          "exact_within": 39,
+          "late": 345,
+          "feasible_within": 39
+        },
+        "highs": {
+          "exact_within": 68,
+          "late": 316,
+          "feasible_within": 68
+        }
+      }
+    },
+    "empirical_setup_p95_ms": {
+      "common_suffix": [
+        0.222375,
+        0.495458,
+        0.95225,
+        1.330542
+      ],
+      "separable": [
+        0.232208,
+        0.50025,
+        0.96975,
+        1.279292
+      ],
+      "highs": [
+        2.382541,
+        4.5215,
+        8.609416,
+        13.018917
+      ]
+    },
+    "replay_checkable_gaps": {
+      "separable": [
+        68,
+        68,
+        68,
+        60,
+        60,
+        60,
+        95,
+        95,
+        95,
+        52,
+        52,
+        52,
+        68,
+        68,
+        68,
+        12,
+        12,
+        12,
+        67,
+        67,
+        67,
+        92,
+        93,
+        92,
+        31,
+        31,
+        31,
+        30,
+        30,
+        30,
+        88,
+        88,
+        88,
+        1,
+        1,
+        1,
+        29,
+        29,
+        29,
+        64,
+        64,
+        64,
+        0,
+        0,
+        0,
+        94,
+        94,
+        94
+      ],
+      "common_suffix": [
+        66,
+        66,
+        66,
+        59,
+        59,
+        59,
+        94,
+        94,
+        94,
+        52,
+        52,
+        52,
+        66,
+        66,
+        66,
+        10,
+        10,
+        11,
+        66,
+        66,
+        66,
+        92,
+        92,
+        92,
+        31,
+        31,
+        31,
+        28,
+        28,
+        28,
+        88,
+        88,
+        88,
+        0,
+        0,
+        0,
+        29,
+        29,
+        29,
+        62,
+        62,
+        62,
+        0,
+        0,
+        0,
+        93,
+        93,
+        93
+      ]
+    }
+  },
+  "queue": [
+    {
+      "deadline_ms": 50,
+      "jobs_per_s": 20,
+      "workers": 1,
+      "method": "common_suffix",
+      "exact_by_deadline": 15,
+      "queue_p95_ms": 5.295
+    },
+    {
+      "deadline_ms": 50,
+      "jobs_per_s": 20,
+      "workers": 1,
+      "method": "highs",
+      "exact_by_deadline": 7,
+      "queue_p95_ms": 42.414
+    },
+    {
+      "deadline_ms": 50,
+      "jobs_per_s": 20,
+      "workers": 1,
+      "method": "separable",
+      "exact_by_deadline": 8,
+      "queue_p95_ms": 5.25
+    },
+    {
+      "deadline_ms": 50,
+      "jobs_per_s": 20,
+      "workers": 4,
+      "method": "common_suffix",
+      "exact_by_deadline": 14,
+      "queue_p95_ms": 5.421
+    },
+    {
+      "deadline_ms": 50,
+      "jobs_per_s": 20,
+      "workers": 4,
+      "method": "highs",
+      "exact_by_deadline": 12,
+      "queue_p95_ms": 5.271
+    },
+    {
+      "deadline_ms": 50,
+      "jobs_per_s": 20,
+      "workers": 4,
+      "method": "separable",
+      "exact_by_deadline": 8,
+      "queue_p95_ms": 5.309
+    },
+    {
+      "deadline_ms": 50,
+      "jobs_per_s": 80,
+      "workers": 1,
+      "method": "common_suffix",
+      "exact_by_deadline": 10,
+      "queue_p95_ms": 37.663
+    },
+    {
+      "deadline_ms": 50,
+      "jobs_per_s": 80,
+      "workers": 1,
+      "method": "highs",
+      "exact_by_deadline": 1,
+      "queue_p95_ms": 52.924
+    },
+    {
+      "deadline_ms": 50,
+      "jobs_per_s": 80,
+      "workers": 1,
+      "method": "separable",
+      "exact_by_deadline": 4,
+      "queue_p95_ms": 37.658
+    },
+    {
+      "deadline_ms": 50,
+      "jobs_per_s": 80,
+      "workers": 4,
+      "method": "common_suffix",
+      "exact_by_deadline": 16,
+      "queue_p95_ms": 3.228
+    },
+    {
+      "deadline_ms": 50,
+      "jobs_per_s": 80,
+      "workers": 4,
+      "method": "highs",
+      "exact_by_deadline": 9,
+      "queue_p95_ms": 24.192
+    },
+    {
+      "deadline_ms": 50,
+      "jobs_per_s": 80,
+      "workers": 4,
+      "method": "separable",
+      "exact_by_deadline": 8,
+      "queue_p95_ms": 3.209
+    },
+    {
+      "deadline_ms": 200,
+      "jobs_per_s": 20,
+      "workers": 1,
+      "method": "common_suffix",
+      "exact_by_deadline": 17,
+      "queue_p95_ms": 150.242
+    },
+    {
+      "deadline_ms": 200,
+      "jobs_per_s": 20,
+      "workers": 1,
+      "method": "highs",
+      "exact_by_deadline": 9,
+      "queue_p95_ms": 192.288
+    },
+    {
+      "deadline_ms": 200,
+      "jobs_per_s": 20,
+      "workers": 1,
+      "method": "separable",
+      "exact_by_deadline": 8,
+      "queue_p95_ms": 150.378
+    },
+    {
+      "deadline_ms": 200,
+      "jobs_per_s": 20,
+      "workers": 4,
+      "method": "common_suffix",
+      "exact_by_deadline": 18,
+      "queue_p95_ms": 5.238
+    },
+    {
+      "deadline_ms": 200,
+      "jobs_per_s": 20,
+      "workers": 4,
+      "method": "highs",
+      "exact_by_deadline": 22,
+      "queue_p95_ms": 19.429
+    },
+    {
+      "deadline_ms": 200,
+      "jobs_per_s": 20,
+      "workers": 4,
+      "method": "separable",
+      "exact_by_deadline": 18,
+      "queue_p95_ms": 5.284
+    },
+    {
+      "deadline_ms": 200,
+      "jobs_per_s": 80,
+      "workers": 1,
+      "method": "common_suffix",
+      "exact_by_deadline": 10,
+      "queue_p95_ms": 187.702
+    },
+    {
+      "deadline_ms": 200,
+      "jobs_per_s": 80,
+      "workers": 1,
+      "method": "highs",
+      "exact_by_deadline": 1,
+      "queue_p95_ms": 201.131
+    },
+    {
+      "deadline_ms": 200,
+      "jobs_per_s": 80,
+      "workers": 1,
+      "method": "separable",
+      "exact_by_deadline": 4,
+      "queue_p95_ms": 187.747
+    },
+    {
+      "deadline_ms": 200,
+      "jobs_per_s": 80,
+      "workers": 4,
+      "method": "common_suffix",
+      "exact_by_deadline": 16,
+      "queue_p95_ms": 150.284
+    },
+    {
+      "deadline_ms": 200,
+      "jobs_per_s": 80,
+      "workers": 4,
+      "method": "highs",
+      "exact_by_deadline": 10,
+      "queue_p95_ms": 173.391
+    },
+    {
+      "deadline_ms": 200,
+      "jobs_per_s": 80,
+      "workers": 4,
+      "method": "separable",
+      "exact_by_deadline": 12,
+      "queue_p95_ms": 150.342
+    }
+  ],
+  "reversal": [
+    {
+      "condition": "P06",
+      "label": "Report auxiliary pre-opened",
+      "prior_endpoint": "shared",
+      "probes": {
+        "blank": [
+          [
+            "shared",
+            655441662,
+            "Timeout"
+          ],
+          [
+            "extra",
+            655861205,
+            "Timeout"
+          ],
+          [
+            "shared",
+            1653738895,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            1653797591,
+            "Timeout"
+          ],
+          [
+            "shared",
+            2651967760,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            2652140013,
+            "Timeout"
+          ],
+          [
+            "shared",
+            3653210257,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            3653368878,
+            "Timeout"
+          ],
+          [
+            "shared",
+            4651730226,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            4651836613,
+            "Timeout"
+          ],
+          [
+            "shared",
+            5650864044,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            5651037756,
+            "Timeout"
+          ],
+          [
+            "shared",
+            6655833236,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            6656007740,
+            "Timeout"
+          ],
+          [
+            "shared",
+            7652572899,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            7653747945,
+            "Timeout"
+          ],
+          [
+            "shared",
+            8654228560,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            8655110918,
+            "Timeout"
+          ],
+          [
+            "shared",
+            9650853333,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            9650949547,
+            "Timeout"
+          ],
+          [
+            "shared",
+            10655422408,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            10655598871,
+            "Timeout"
+          ],
+          [
+            "shared",
+            11651917032,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            11652070901,
+            "Timeout"
+          ],
+          [
+            "shared",
+            12651745780,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            12651910238,
+            "Timeout"
+          ],
+          [
+            "shared",
+            13651744822,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            13652203093,
+            "Timeout"
+          ],
+          [
+            "shared",
+            14651120969,
+            "Timeout"
+          ],
+          [
+            "extra",
+            14651325196,
+            "Timeout"
+          ],
+          [
+            "shared",
+            15651472521,
+            "Timeout"
+          ],
+          [
+            "extra",
+            15651752327,
+            "Timeout"
+          ],
+          [
+            "shared",
+            16651191547,
+            "Timeout"
+          ],
+          [
+            "extra",
+            16651260582,
+            "Timeout"
+          ],
+          [
+            "shared",
+            17651555938,
+            "Timeout"
+          ],
+          [
+            "extra",
+            17651772964,
+            "Timeout"
+          ],
+          [
+            "shared",
+            18651785637,
+            "Timeout"
+          ],
+          [
+            "extra",
+            18651977817,
+            "Timeout"
+          ],
+          [
+            "shared",
+            19654333078,
+            "Timeout"
+          ],
+          [
+            "extra",
+            19654486779,
+            "Timeout"
+          ],
+          [
+            "shared",
+            20653936213,
+            "Timeout"
+          ],
+          [
+            "extra",
+            20654486113,
+            "Timeout"
+          ],
+          [
+            "shared",
+            21654197553,
+            "Timeout"
+          ],
+          [
+            "extra",
+            21654751413,
+            "Timeout"
+          ]
+        ],
+        "force_report": [
+          [
+            "shared",
+            653738978,
+            "Timeout"
+          ],
+          [
+            "extra",
+            654515532,
+            "Timeout"
+          ],
+          [
+            "shared",
+            1651290546,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            1651451585,
+            "Timeout"
+          ],
+          [
+            "shared",
+            2653479849,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            2655387594,
+            "Timeout"
+          ],
+          [
+            "shared",
+            3654382509,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            3654962466,
+            "Timeout"
+          ],
+          [
+            "shared",
+            4651439831,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            4651822814,
+            "Timeout"
+          ],
+          [
+            "shared",
+            5651469555,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            5652291591,
+            "Timeout"
+          ],
+          [
+            "shared",
+            6651126592,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            6651214011,
+            "Timeout"
+          ],
+          [
+            "shared",
+            7652304640,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            7652943543,
+            "Timeout"
+          ],
+          [
+            "shared",
+            8654824567,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            8655710259,
+            "Timeout"
+          ],
+          [
+            "shared",
+            9653314021,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            9653599246,
+            "Timeout"
+          ],
+          [
+            "shared",
+            10653158568,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            10653505742,
+            "Timeout"
+          ],
+          [
+            "shared",
+            11655798513,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            11656179996,
+            "Timeout"
+          ],
+          [
+            "shared",
+            12652252200,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            12652641478,
+            "Timeout"
+          ],
+          [
+            "shared",
+            13655596872,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            13655859503,
+            "Timeout"
+          ],
+          [
+            "shared",
+            14652207137,
+            "Added success"
+          ],
+          [
+            "extra",
+            14652360047,
+            "Timeout"
+          ],
+          [
+            "shared",
+            15651334035,
+            "Added success"
+          ],
+          [
+            "extra",
+            15651967393,
+            "Timeout"
+          ],
+          [
+            "shared",
+            16652831158,
+            "Added success"
+          ],
+          [
+            "extra",
+            16653129516,
+            "Timeout"
+          ],
+          [
+            "shared",
+            17655913324,
+            "Timeout"
+          ],
+          [
+            "extra",
+            17656301143,
+            "Timeout"
+          ],
+          [
+            "shared",
+            18651566069,
+            "Timeout"
+          ],
+          [
+            "extra",
+            18651720855,
+            "Timeout"
+          ],
+          [
+            "shared",
+            19652956139,
+            "Timeout"
+          ],
+          [
+            "extra",
+            19653291682,
+            "Timeout"
+          ],
+          [
+            "shared",
+            20653179126,
+            "Timeout"
+          ],
+          [
+            "extra",
+            20653252455,
+            "Timeout"
+          ],
+          [
+            "shared",
+            21651571949,
+            "Timeout"
+          ],
+          [
+            "extra",
+            21651859801,
+            "Timeout"
+          ]
+        ],
+        "force_detail": [
+          [
+            "shared",
+            651270494,
+            "Timeout"
+          ],
+          [
+            "extra",
+            651355453,
+            "Timeout"
+          ],
+          [
+            "shared",
+            1652402894,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            1652852952,
+            "Timeout"
+          ],
+          [
+            "shared",
+            2652622879,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            2652939079,
+            "Timeout"
+          ],
+          [
+            "shared",
+            3652488646,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            3652872588,
+            "Timeout"
+          ],
+          [
+            "shared",
+            4650748944,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            4650955047,
+            "Timeout"
+          ],
+          [
+            "shared",
+            5651218888,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            5651432244,
+            "Timeout"
+          ],
+          [
+            "shared",
+            6653937414,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            6654543550,
+            "Timeout"
+          ],
+          [
+            "shared",
+            7651230436,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            7651463178,
+            "Timeout"
+          ],
+          [
+            "shared",
+            8650925993,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            8651205925,
+            "Added success"
+          ],
+          [
+            "shared",
+            9652517289,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            9652861711,
+            "Added success"
+          ],
+          [
+            "shared",
+            10653018957,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            10653355167,
+            "Added success"
+          ],
+          [
+            "shared",
+            11651028921,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            11651590494,
+            "Added success"
+          ],
+          [
+            "shared",
+            12655837408,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            12656298264,
+            "Added success"
+          ],
+          [
+            "shared",
+            13655357586,
+            "Success in omission"
+          ],
+          [
+            "extra",
+            13655944212,
+            "Added success"
+          ],
+          [
+            "shared",
+            14651502868,
+            "Timeout"
+          ],
+          [
+            "extra",
+            14652011498,
+            "Added success"
+          ],
+          [
+            "shared",
+            15652049434,
+            "Timeout"
+          ],
+          [
+            "extra",
+            15652294098,
+            "Added success"
+          ],
+          [
+            "shared",
+            16651192590,
+            "Timeout"
+          ],
+          [
+            "extra",
+            16652244740,
+            "Added success"
+          ],
+          [
+            "shared",
+            17655418535,
+            "Timeout"
+          ],
+          [
+            "extra",
+            17655501869,
+            "Timeout"
+          ],
+          [
+            "shared",
+            18653327950,
+            "Timeout"
+          ],
+          [
+            "extra",
+            18653615968,
+            "Timeout"
+          ],
+          [
+            "shared",
+            19652652821,
+            "Timeout"
+          ],
+          [
+            "extra",
+            19652792474,
+            "Timeout"
+          ],
+          [
+            "shared",
+            20652157783,
+            "Timeout"
+          ],
+          [
+            "extra",
+            20652318988,
+            "Timeout"
+          ],
+          [
+            "shared",
+            21651769756,
+            "Timeout"
+          ],
+          [
+            "extra",
+            21651861385,
+            "Timeout"
+          ]
+        ]
+      },
+      "events": {
+        "force_report": {
+          "first_result_ns_from_origin": 3068632030,
+          "second_request_ns_from_origin": 7000154978
+        },
+        "blank": {
+          "first_result_ns_from_origin": 3077427426,
+          "second_request_ns_from_origin": null
+        },
+        "force_detail": {
+          "first_result_ns_from_origin": 3047744091,
+          "second_request_ns_from_origin": 7003520993
+        }
+      }
+    },
+    {
+      "condition": "P04",
+      "label": "Detail auxiliary pre-opened",
+      "prior_endpoint": "extra",
+      "probes": {
+        "blank": [
+          [
+            "shared",
+            652733517,
+            "Timeout"
+          ],
+          [
+            "extra",
+            653302009,
+            "Timeout"
+          ],
+          [
+            "shared",
+            1653068435,
+            "Timeout"
+          ],
+          [
+            "extra",
+            1653165025,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            2653439413,
+            "Timeout"
+          ],
+          [
+            "extra",
+            2653798759,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            3651839697,
+            "Timeout"
+          ],
+          [
+            "extra",
+            3652348827,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            4653263159,
+            "Timeout"
+          ],
+          [
+            "extra",
+            4653969971,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            5651020997,
+            "Timeout"
+          ],
+          [
+            "extra",
+            5651613794,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            6653510867,
+            "Timeout"
+          ],
+          [
+            "extra",
+            6653827609,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            7651233188,
+            "Timeout"
+          ],
+          [
+            "extra",
+            7651471557,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            8655248529,
+            "Timeout"
+          ],
+          [
+            "extra",
+            8655463511,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            9651477895,
+            "Timeout"
+          ],
+          [
+            "extra",
+            9651755450,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            10650982731,
+            "Timeout"
+          ],
+          [
+            "extra",
+            10651309520,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            11655093870,
+            "Timeout"
+          ],
+          [
+            "extra",
+            11655409152,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            12655398398,
+            "Timeout"
+          ],
+          [
+            "extra",
+            12655562563,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            13652111881,
+            "Timeout"
+          ],
+          [
+            "extra",
+            13652198091,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            14652012957,
+            "Timeout"
+          ],
+          [
+            "extra",
+            14652112507,
+            "Timeout"
+          ],
+          [
+            "shared",
+            15654229774,
+            "Timeout"
+          ],
+          [
+            "extra",
+            15654384143,
+            "Timeout"
+          ],
+          [
+            "shared",
+            16652183877,
+            "Timeout"
+          ],
+          [
+            "extra",
+            16652303979,
+            "Timeout"
+          ],
+          [
+            "shared",
+            17652859549,
+            "Timeout"
+          ],
+          [
+            "extra",
+            17652962392,
+            "Timeout"
+          ],
+          [
+            "shared",
+            18652369429,
+            "Timeout"
+          ],
+          [
+            "extra",
+            18652496993,
+            "Timeout"
+          ],
+          [
+            "shared",
+            19651196302,
+            "Timeout"
+          ],
+          [
+            "extra",
+            19651292308,
+            "Timeout"
+          ],
+          [
+            "shared",
+            20650561652,
+            "Timeout"
+          ],
+          [
+            "extra",
+            20650628560,
+            "Timeout"
+          ],
+          [
+            "shared",
+            21652073783,
+            "Timeout"
+          ],
+          [
+            "extra",
+            21652210143,
+            "Timeout"
+          ]
+        ],
+        "force_report": [
+          [
+            "shared",
+            652635009,
+            "Timeout"
+          ],
+          [
+            "extra",
+            652795089,
+            "Timeout"
+          ],
+          [
+            "shared",
+            1652979098,
+            "Timeout"
+          ],
+          [
+            "extra",
+            1653100534,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            2650555971,
+            "Timeout"
+          ],
+          [
+            "extra",
+            2650674947,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            3651138429,
+            "Timeout"
+          ],
+          [
+            "extra",
+            3651375256,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            4651784044,
+            "Timeout"
+          ],
+          [
+            "extra",
+            4651993149,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            5651741523,
+            "Timeout"
+          ],
+          [
+            "extra",
+            5651797093,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            6650976225,
+            "Timeout"
+          ],
+          [
+            "extra",
+            6651089031,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            7653146060,
+            "Timeout"
+          ],
+          [
+            "extra",
+            7653203464,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            8654347828,
+            "Added success"
+          ],
+          [
+            "extra",
+            8655279127,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            9653683038,
+            "Added success"
+          ],
+          [
+            "extra",
+            9654327777,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            10656107625,
+            "Added success"
+          ],
+          [
+            "extra",
+            10658159150,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            11654058060,
+            "Added success"
+          ],
+          [
+            "extra",
+            11654229270,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            12650905485,
+            "Added success"
+          ],
+          [
+            "extra",
+            12651538635,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            13653668741,
+            "Added success"
+          ],
+          [
+            "extra",
+            13653802808,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            14677768286,
+            "Added success"
+          ],
+          [
+            "extra",
+            14679917110,
+            "Timeout"
+          ],
+          [
+            "shared",
+            15655528589,
+            "Added success"
+          ],
+          [
+            "extra",
+            15655689628,
+            "Timeout"
+          ],
+          [
+            "shared",
+            16651609506,
+            "Added success"
+          ],
+          [
+            "extra",
+            16651921954,
+            "Timeout"
+          ],
+          [
+            "shared",
+            17656048850,
+            "Timeout"
+          ],
+          [
+            "extra",
+            17656275672,
+            "Timeout"
+          ],
+          [
+            "shared",
+            18650941548,
+            "Timeout"
+          ],
+          [
+            "extra",
+            18651096334,
+            "Timeout"
+          ],
+          [
+            "shared",
+            19651659824,
+            "Timeout"
+          ],
+          [
+            "extra",
+            19651857923,
+            "Timeout"
+          ],
+          [
+            "shared",
+            20654931335,
+            "Timeout"
+          ],
+          [
+            "extra",
+            20655088163,
+            "Timeout"
+          ],
+          [
+            "shared",
+            21652643192,
+            "Timeout"
+          ],
+          [
+            "extra",
+            21653345626,
+            "Timeout"
+          ]
+        ],
+        "force_detail": [
+          [
+            "shared",
+            651172361,
+            "Timeout"
+          ],
+          [
+            "extra",
+            651438911,
+            "Timeout"
+          ],
+          [
+            "shared",
+            1650659731,
+            "Timeout"
+          ],
+          [
+            "extra",
+            1650778707,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            2651477515,
+            "Timeout"
+          ],
+          [
+            "extra",
+            2651562266,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            3650729517,
+            "Timeout"
+          ],
+          [
+            "extra",
+            3650883177,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            4652349744,
+            "Timeout"
+          ],
+          [
+            "extra",
+            4652476099,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            5651270372,
+            "Timeout"
+          ],
+          [
+            "extra",
+            5651474390,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            6651978059,
+            "Timeout"
+          ],
+          [
+            "extra",
+            6652062101,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            7652057266,
+            "Timeout"
+          ],
+          [
+            "extra",
+            7652196419,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            8651371424,
+            "Timeout"
+          ],
+          [
+            "extra",
+            8651512119,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            9652465805,
+            "Timeout"
+          ],
+          [
+            "extra",
+            9652757784,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            10651776127,
+            "Timeout"
+          ],
+          [
+            "extra",
+            10651950715,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            11651002575,
+            "Timeout"
+          ],
+          [
+            "extra",
+            11651195338,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            12651314189,
+            "Timeout"
+          ],
+          [
+            "extra",
+            12651410988,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            13651864173,
+            "Timeout"
+          ],
+          [
+            "extra",
+            13651966641,
+            "Success in omission"
+          ],
+          [
+            "shared",
+            14650635435,
+            "Timeout"
+          ],
+          [
+            "extra",
+            14650715558,
+            "Added success"
+          ],
+          [
+            "shared",
+            15658354209,
+            "Timeout"
+          ],
+          [
+            "extra",
+            15672692917,
+            "Added success"
+          ],
+          [
+            "shared",
+            16651157822,
+            "Timeout"
+          ],
+          [
+            "extra",
+            16651344207,
+            "Added success"
+          ],
+          [
+            "shared",
+            17652454846,
+            "Timeout"
+          ],
+          [
+            "extra",
+            17652545933,
+            "Timeout"
+          ],
+          [
+            "shared",
+            18650915452,
+            "Timeout"
+          ],
+          [
+            "extra",
+            18650964101,
+            "Timeout"
+          ],
+          [
+            "shared",
+            19651445343,
+            "Timeout"
+          ],
+          [
+            "extra",
+            19651533720,
+            "Timeout"
+          ],
+          [
+            "shared",
+            20650925292,
+            "Timeout"
+          ],
+          [
+            "extra",
+            20651301980,
+            "Timeout"
+          ],
+          [
+            "shared",
+            21651976401,
+            "Timeout"
+          ],
+          [
+            "extra",
+            21652182879,
+            "Timeout"
+          ]
+        ]
+      },
+      "events": {
+        "force_report": {
+          "first_result_ns_from_origin": 3058227538,
+          "second_request_ns_from_origin": 7003555010
+        },
+        "blank": {
+          "first_result_ns_from_origin": 3052574422,
+          "second_request_ns_from_origin": null
+        },
+        "force_detail": {
+          "first_result_ns_from_origin": 3051079550,
+          "second_request_ns_from_origin": 7001015699
+        }
+      }
+    }
+  ]
+}
