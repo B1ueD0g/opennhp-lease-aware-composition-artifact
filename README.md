@@ -32,12 +32,16 @@ The source digest record contains SHA-256 fingerprints for the frozen inputs use
 
 ## Regenerate the figures
 
-Use Matplotlib and NumPy for the 12 empirical figures. DejaVu Sans is bundled with Matplotlib, and Arial can also be used where available. Each command accepts the numeric projection committed here.
+This figure edition includes the six main figures and eight supplementary figures used in the TSC manuscript. Each is available as a vector PDF and an SVG with editable text and geometry. The quantitative drawing inputs are the same public projections as in v1.0.0. Figure 1 draws its measured slope chart from the matched OpenNHP counts also represented in Figure S8.
+
+Use Python 3.11 or later with Matplotlib and NumPy for the 12 empirical figures. This edition was checked with Python 3.12. Rendering Figures 1 and 2 also needs CairoSVG and Pillow, plus the system commands `qpdf` (version 11 or later) and `fc-match` (Fontconfig). Install Arial or Liberation Sans for the diagrams. The committed figure PDFs embed their fonts.
 
 ```sh
+python3 -m pip install -r render/requirements.txt
+python3 -B render/diagrams/redraw.py --out regenerated/diagrams
 python3 -B render/render_mainplots.py --data render/mainplots-data.json --output regenerated/main
-python3 -B render/redraw_s1_s4.py --plot-data render/supp-s1-s4-plot-data.json --output regenerated/s1-s4
+python3 -B render/redraw_s1_s4.py --input render/supp-s1-s4-plot-data.json --output regenerated/s1-s4
 python3 -B render/draw_s5_s8.py --plot-data render/s5-s8.json --output regenerated/s5-s8
 ```
 
-The two conceptual figures are editable SVG masters in `figures/`. An SVG renderer such as CairoSVG can regenerate them as vector PDFs. Refer to [the figure index](FIGURES.md) for the numbering used in the manuscript.
+The plotting commands read local data and write to the specified output directory. The committed PDFs and SVGs are the reference exports. Font availability, Cairo, and PDF creation metadata can affect byte-for-byte regeneration across environments. See [the figure index](FIGURES.md) to match exports to manuscript numbering.

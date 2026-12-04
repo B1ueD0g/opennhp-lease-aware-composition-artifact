@@ -1,0 +1,132 @@
+{
+  "plot_projection": "render/s5-s8.json#reversal",
+  "source_sha256": "1a69bed61b482125edf1663a414020a9107e8ddb5d98e109b7ad731e243eb2cb",
+  "cases": {
+    "P06": {
+      "prior_aux": "shared",
+      "nominal_prior_lease_s": 8,
+      "matched_positions_per_route": 44,
+      "added_by_arm": {
+        "force_report": [
+          [
+            14,
+            "shared"
+          ],
+          [
+            15,
+            "shared"
+          ],
+          [
+            16,
+            "shared"
+          ]
+        ],
+        "force_detail": [
+          [
+            8,
+            "extra"
+          ],
+          [
+            9,
+            "extra"
+          ],
+          [
+            10,
+            "extra"
+          ],
+          [
+            11,
+            "extra"
+          ],
+          [
+            12,
+            "extra"
+          ],
+          [
+            13,
+            "extra"
+          ],
+          [
+            14,
+            "extra"
+          ],
+          [
+            15,
+            "extra"
+          ],
+          [
+            16,
+            "extra"
+          ]
+        ]
+      },
+      "measured_counts_report_detail": [
+        3,
+        9
+      ]
+    },
+    "P04": {
+      "prior_aux": "extra",
+      "nominal_prior_lease_s": 8,
+      "matched_positions_per_route": 44,
+      "added_by_arm": {
+        "force_report": [
+          [
+            8,
+            "shared"
+          ],
+          [
+            9,
+            "shared"
+          ],
+          [
+            10,
+            "shared"
+          ],
+          [
+            11,
+            "shared"
+          ],
+          [
+            12,
+            "shared"
+          ],
+          [
+            13,
+            "shared"
+          ],
+          [
+            14,
+            "shared"
+          ],
+          [
+            15,
+            "shared"
+          ],
+          [
+            16,
+            "shared"
+          ]
+        ],
+        "force_detail": [
+          [
+            14,
+            "extra"
+          ],
+          [
+            15,
+            "extra"
+          ],
+          [
+            16,
+            "extra"
+          ]
+        ]
+      },
+      "measured_counts_report_detail": [
+        9,
+        3
+      ]
+    }
+  }
+}
