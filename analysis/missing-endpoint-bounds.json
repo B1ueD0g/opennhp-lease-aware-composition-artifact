@@ -1,0 +1,74 @@
+[
+  {
+    "study": "Native common-suffix vs myopic",
+    "planned_per_arm": 360,
+    "matched_per_arm": 356,
+    "unresolved_per_arm": 4,
+    "first_total": [
+      89,
+      93
+    ],
+    "second_total": [
+      107,
+      111
+    ],
+    "first_fewer": [
+      14,
+      22
+    ]
+  },
+  {
+    "study": "Native common-suffix vs separable",
+    "planned_per_arm": 360,
+    "matched_per_arm": 356,
+    "unresolved_per_arm": 4,
+    "first_total": [
+      89,
+      93
+    ],
+    "second_total": [
+      89,
+      93
+    ],
+    "first_fewer": [
+      -4,
+      4
+    ]
+  },
+  {
+    "study": "Mixed kind common-suffix vs separable",
+    "planned_per_arm": 432,
+    "matched_per_arm": 430,
+    "unresolved_per_arm": 2,
+    "first_total": [
+      132,
+      134
+    ],
+    "second_total": [
+      210,
+      212
+    ],
+    "first_fewer": [
+      76,
+      80
+    ]
+  },
+  {
+    "study": "Historical rebinding vs reported choice",
+    "planned_per_arm": 144,
+    "matched_per_arm": 132,
+    "unresolved_per_arm": 12,
+    "first_total": [
+      45,
+      57
+    ],
+    "second_total": [
+      64,
+      76
+    ],
+    "first_fewer": [
+      7,
+      31
+    ]
+  }
+]

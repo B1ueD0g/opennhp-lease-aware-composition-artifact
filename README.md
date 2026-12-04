@@ -14,6 +14,10 @@ python3 -B -m unittest -q lease_union.test_solver
 shasum -a 256 -c SHA256SUMS
 ```
 
+## Reproduce the follow-up analyses
+
+The [offline follow-up checks](analysis/README.md) cover weighted set inequalities, 1,920 prefix-budget checkpoints on frozen layouts, worst-case missing-position bounds, and 16 de-identified task-switch blocks. They also include aggregate-only evidence for the Istio leave-group-out and retirement tolerance sensitivity analyses.
+
 ## Evidence map
 
 | Manuscript topic | Public files | Comparison unit |
@@ -32,7 +36,7 @@ The source digest record contains SHA-256 fingerprints for the frozen inputs use
 
 ## Regenerate the figures
 
-This figure edition includes the six main figures and eight supplementary figures used in the TSC manuscript. Each is available as a vector PDF and an SVG with editable text and geometry. The quantitative drawing inputs are the same public projections as in v1.0.0. Figure 1 draws its measured slope chart from the matched OpenNHP counts also represented in Figure S8.
+Release v1.2.0 includes the six main figures and eight supplementary figures from the revised TSC manuscript. Each is available as a vector PDF and an SVG with editable text and geometry. The quantitative drawing inputs are the same public projections as in v1.0.0. Figure 1 draws its measured slope chart from the matched OpenNHP counts also represented in Figure S8.
 
 Use Python 3.11 or later with Matplotlib and NumPy for the 12 empirical figures. This edition was checked with Python 3.12. Rendering Figures 1 and 2 also needs CairoSVG and Pillow, plus the system commands `qpdf` (version 11 or later) and `fc-match` (Fontconfig). Install Arial or Liberation Sans for the diagrams. The committed figure PDFs embed their fonts.
 

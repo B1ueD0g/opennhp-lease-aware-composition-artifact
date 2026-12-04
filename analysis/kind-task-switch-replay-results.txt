@@ -1,0 +1,15 @@
+{
+  "added_fixed-retire": 8,
+  "added_lease-retire": 0,
+  "matched_retirement_pairs": 16,
+  "matched_route_positions": 32,
+  "old_completed_fixed-retire": 16,
+  "old_completed_lease-retire": 16,
+  "old_completed_lease-retire-omit": 16,
+  "selective_retirement_pairs": 16,
+  "stale_dispatch_rejected_without_service_receipt": 48,
+  "successor_completed_fixed-retire": 16,
+  "successor_completed_lease-retire": 16,
+  "successor_completed_lease-retire-omit": 16,
+  "verified_windows": 64
+}

@@ -1,0 +1,26 @@
+{
+  "source_sha256": "ffe7c92152769e9f99aef53558ce5087b4ba7f8ed275ee905903ec028cc1cdb9",
+  "design": "six repetitions each of one single-auxiliary and one mixed-auxiliary fixed catalog; compare arms sharing omission",
+  "profiles": {
+    "mixed_auxiliary": {
+      "repetitions": 6,
+      "planned_positions_per_arm": 432,
+      "matched_positions_per_arm": 430,
+      "matched_added": {
+        "common-suffix": 132,
+        "omission": 0,
+        "separable": 210
+      }
+    },
+    "single_auxiliary": {
+      "repetitions": 6,
+      "planned_positions_per_arm": 432,
+      "matched_positions_per_arm": 432,
+      "matched_added": {
+        "common-suffix": 96,
+        "omission": 0,
+        "separable": 96
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+eq_3_shared_prior {'cells': 3, 'weights': (1, 3, 7), 'logical_configurations': 110592, 'tight': 64000, 'certified': 60444, 'strictly_refined': 0}
+eq_4_drift_correction {'cells': 3, 'weights': (1, 3, 7), 'logical_configurations': 1728000, 'tight': 474552, 'certified': 340848, 'strictly_refined': 0}
+s7_mandatory_contained_suffix {'cells': 3, 'weights': (1, 3, 7), 'logical_configurations': 13824000, 'tight': 2863288, 'certified': 2621536, 'strictly_refined': 1336832}

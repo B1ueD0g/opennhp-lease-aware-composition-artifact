@@ -10,14 +10,14 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.patches import FancyBboxPatch, Rectangle, Patch
+from matplotlib.patches import Rectangle, Patch
 from matplotlib.ticker import PercentFormatter
 from matplotlib.colors import to_rgb
 from matplotlib.text import Text
 
 INK, SLATE = "#13243A", "#4D5D74"
 BLUE, TEAL, AMBER, CORAL, VIOLET = "#2455B8", "#007F73", "#B86A13", "#D44E45", "#7453A6"
-GRID, BOUND, WHITE, WASH = "#E4EBF4", "#CFDBEA", "#FFFFFF", "#F7F9FC"
+GRID, BOUND, WHITE, WASH = "#E5E7EB", "#CBD5E1", "#FFFFFF", "#F8FAFC"
 WIDTH = 7.05
 HEIGHTS = {"load-retest": 2.32, "retirement": 2.58, "budget-sweep": 2.47, "composition-replay": 2.79}
 RC = {
@@ -38,36 +38,17 @@ def text(fig, x, y, label, *, color=INK, size=7, bold=False, ha="left"):
                     weight="bold" if bold else "normal")
 
 
-def rect(fig, x, y, w, h, face, *, line="none", radius=0, zorder=-5):
-    if radius:
-        artist = FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={radius}",
-                                transform=fig.transFigure, facecolor=face, edgecolor=line,
-                                linewidth=.65, mutation_aspect=2.8, zorder=zorder)
-    else:
-        artist = Rectangle((x, y), w, h, transform=fig.transFigure, facecolor=face,
-                           edgecolor=line, linewidth=.65, zorder=zorder)
-    fig.add_artist(artist)
-
-
 def figline(fig, xs, ys, color=BOUND, lw=.68, ls="-"):
     fig.add_artist(Line2D(xs, ys, transform=fig.transFigure, color=color, lw=lw, ls=ls))
 
 
 def panel(fig, x, end, letter, title, summary, step, *, color=BLUE, head=.948, bottom=.045):
-    w = end-x
-    if step >= 3:
-        rect(fig, x, bottom, w, head-bottom+.025, WHITE, line=BOUND, radius=.012)
-    if step >= 4:
-        rect(fig, x+.002, head-.108, w-.004, .108, mix(color, .072), radius=.009)
-    rect(fig, x+.012, head-.081, .030, .062, color if step >= 4 else INK, radius=.005, zorder=0)
-    text(fig, x+.027, head-.050, letter, color=WHITE, size=7.05, bold=True, ha="center")
-    text(fig, x+.051, head-.035, title, size=9.35, bold=True)
-    text(fig, x+.051, head-.078, summary, size=6.7, color=SLATE)
+    text(fig, x+.007, head-.034, f"({letter})", size=7.85, bold=True)
+    text(fig, x+.039, head-.034, title, size=8.95, bold=True)
+    text(fig, x+.039, head-.079, summary, size=6.7, color=SLATE)
 
 
 def footer(fig, x, end, y, label, *, color=BLUE, step=11):
-    if step >= 8:
-        rect(fig, x, y-.035, end-x, .07, mix(color, .082), radius=.006)
     text(fig, x+.008, y, label, color=color, size=7.0, bold=True)
 
 
@@ -428,8 +409,7 @@ def check_extent(fig):
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--input", "--plot-data", type=Path,
-                     default=Path(__file__).with_name("supp-s1-s4-plot-data.json"))
+    cli.add_argument("--input",type=Path,default=Path(__file__).with_name("data.json"))
     cli.add_argument("--output",type=Path,required=True)
     cli.add_argument("--history",action="store_true")
     args=cli.parse_args()

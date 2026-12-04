@@ -1,20 +1,22 @@
-"""Rebuild TSC supplement figures S5–S8 from the public numeric projection."""
+"""Rebuild TSC supplement figures S5–S8 from the unpacked archive's frozen evidence."""
 
 from __future__ import annotations
 
 from argparse import ArgumentParser
 from collections import Counter
 from hashlib import sha256
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
 from statistics import median
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.patches import FancyBboxPatch, Rectangle
+from matplotlib.patches import Rectangle
 from matplotlib.ticker import MultipleLocator, PercentFormatter
 
 INK, SLATE, GRID = "#13243A", "#516078", "#D8E2EF"
@@ -62,6 +64,17 @@ PROBES = (
 )
 
 
+def load_module(path):
+    spec = spec_from_file_location(path.stem, path)
+    mod = module_from_spec(spec)
+    sys.path.insert(0, str(path.parent))
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        sys.path.pop(0)
+    return mod
+
+
 def write(fig, x, y, text, *, size=7.3, color=INK, weight="normal", ha="left", va="center"):
     return fig.text(x, y, text, size=size, color=color, weight=weight, ha=ha, va=va)
 
@@ -75,12 +88,10 @@ def v_rule(fig, x, lo, hi):
 
 
 def heading(fig, left, right, top, letter, title, context=""):
-    write(fig, left, top, letter, size=7.3, color=WHITE, weight="bold").set_bbox(
-        {"boxstyle": "round,pad=.25,rounding_size=.18", "facecolor": COBALT, "edgecolor": "none"})
-    write(fig, left+.030, top, title, size=8.85, weight="bold")
+    write(fig, left, top, f"({letter})", size=7.8, weight="bold")
+    write(fig, left+.034, top, title, size=8.75, weight="bold")
     if context:
-        write(fig, left-.005, top-.080, context, size=6.9, color=SLATE)
-    rule(fig, left-.005, right, top-(.124 if context else .064))
+        write(fig, left+.035, top-.069, context, size=6.75, color=SLATE)
 
 
 def clean_axis(ax, which="y", *, left=True):
@@ -124,16 +135,9 @@ def empirical_step(ax, values, n, right, **style):
     ax.step(xs, ys, where="post", **style)
 
 
-def panel_back(fig, x, y, w, h, fill=SOFT, border=GRID):
-    fig.add_artist(FancyBboxPatch((x,y), w,h, transform=fig.transFigure,
-                                boxstyle="round,pad=0.004,rounding_size=0.010",
-                                facecolor=fill, edgecolor=border, linewidth=.58, zorder=-3))
-
-
-def ribbon(fig, x, y, lead, label, *, color=COBALT, width=.29):
-    panel_back(fig, x, y-.037, width, .073, BLUE_BG if color == COBALT else TEAL_BG)
-    write(fig, x+.010, y, lead, size=7.6, weight="bold", color=color)
-    write(fig, x+width-.010, y, label, size=6.75, color=INK, ha="right")
+def comparison_note(fig, x, y, lead, label, *, color=COBALT, width=.29):
+    write(fig, x, y, lead, size=7.55, weight="bold", color=color)
+    write(fig, x+width, y, label, size=6.75, color=INK, ha="right")
 
 
 def plot_native(fig, evidence):
@@ -184,7 +188,7 @@ def plot_native(fig, evidence):
             b.plot(value,n,marker="o" if value<0 else "^",ms=5.05,color=hue,mec=WHITE,mew=.55)
             b.annotate(str(n),(value,n),xytext=(0,5),textcoords="offset points",
                        ha="center",color=hue,size=7.05,weight="bold")
-    ribbon(fig,.378,.706,f"{deltas[0]}/58 ties","4 changed",width=.275)
+    comparison_note(fig,.378,.706,f"{deltas[0]}/58 ties","4 changed",width=.275)
     write(fig,.378,.137,f"{totals[0]} vs {totals[1]} added positions",weight="bold")
     write(fig,.378,.078,f"{matched:,} matched positions per policy",color=SLATE,size=6.65)
 
@@ -199,22 +203,18 @@ def plot_native(fig, evidence):
         assert samples[-1]<8
         empirical_step(c,samples,58,8,color=color,ls=dash,lw=1.42,zorder=3)
         c.plot(samples[-1],len(samples)/58,ls="",marker=mark,color=color,mec=WHITE,mew=.5,ms=4.7,zorder=4)
-    ribbon(fig,.687,.706,f"{mean_delta:+.3f} s","Hybrid mean vs text",width=.283)
+    comparison_note(fig,.687,.706,f"{mean_delta:+.3f} s","Hybrid mean vs text",width=.283)
     write(fig,.691,.137,"58/58 hybrid and text · 52/58 8B",weight="bold",size=6.95)
     write(fig,.691,.078,"All tickets counted · 20 s deadline",color=SLATE,size=6.65)
 
 
 def plot_scale(fig, evidence):
     summary, setup, widths=evidence
-    method_legend(fig,.036,.952,TIMING_METHODS)
-    write(fig,.977,.952,"128 layouts × 3 repeats",ha="right",color=SLATE,size=7)
-    heading(fig,.036,.340,.835,"a","Timely exact / late","384 attempts per method and budget")
-    heading(fig,.375,.653,.835,"b","Empirical p95 setup","10 ms allocation")
-    heading(fig,.685,.977,.835,"c","Certified gap at 200 × 20","200 candidates × 20 stages · 50 ms")
-    v_rule(fig,.356,.062,.865)
-    v_rule(fig,.667,.062,.865)
+    heading(fig,.036,.340,.934,"a","Timely exact / late","128 layouts × 3 repeats per method")
+    heading(fig,.375,.653,.934,"b","Empirical p95 setup","10 ms allocation")
+    heading(fig,.685,.977,.934,"c","Certified gap at 200 × 20","50 ms · 48 attempts per method")
 
-    a=fig.add_axes((.036,.142,.299,.533))
+    a=fig.add_axes((.036,.204,.299,.553))
     a.set(xlim=(0,1),ylim=(-.42,6.88))
     a.axis("off")
     for group,budget in enumerate((10,50)):
@@ -235,9 +235,9 @@ def plot_scale(fig, evidence):
             a.hlines(y,.522,.710,color=GRID,lw=1.35)
             a.hlines(y,.522,.522+.188*exact/80,color=color,lw=1.75,zorder=2)
             a.text(.972,y,f"{exact} / {late}",ha="right",va="center",color=color,weight="bold",size=7.1)
-    write(fig,.037,.073,"Bar marks use 0–80 timely exact outcomes",size=6.5,color=SLATE)
+    write(fig,.037,.110,"Bar scale: 0–80 timely exact outcomes",size=6.5,color=SLATE)
 
-    b=fig.add_axes((.440,.230,.211,.423))
+    b=fig.add_axes((.440,.275,.211,.470))
     clean_axis(b)
     b.set(xlim=(20,219),ylim=(-.10,15),xticks=(32,64,128,200),yticks=(0,2,6,10,14))
     b.set_xlabel("Candidates per stage")
@@ -250,9 +250,9 @@ def plot_scale(fig, evidence):
                mfc="none" if key=="separable" else color,mew=.83,ms=6.2 if key=="separable" else 4.35,zorder=3)
     b.annotate(f"{setup['highs'][-1]:.2f}",(200,setup["highs"][-1]),xytext=(-7,4),textcoords="offset points",
                ha="right",color=OCHRE,weight="bold",size=7.1)
-    write(fig,.377,.073,"HiGHS includes MILP construction",size=6.65,color=SLATE)
+    write(fig,.377,.110,"HiGHS includes MILP construction",size=6.65,color=SLATE)
 
-    c=fig.add_axes((.752,.230,.223,.423))
+    c=fig.add_axes((.752,.275,.223,.470))
     clean_axis(c)
     c.set(xlim=(0,102),ylim=(0,1.045),xticks=(0,25,50,75,100),yticks=(0,.25,.5,.75,1))
     c.yaxis.set_major_formatter(PercentFormatter(1,decimals=0))
@@ -265,7 +265,8 @@ def plot_scale(fig, evidence):
         empirical_step(c,observed,48,102,color=color,ls=dash,lw=1.45,zorder=4)
         c.vlines(median(observed),0,.5,color=color,ls=dash,lw=.92,zorder=3)
     mid=[median(widths[key]) for key,*_ in TIMING_METHODS[:2]]
-    write(fig,.689,.073,f"Medians: {mid[0]:g} / {mid[1]:g} cells · n = 48 each",size=6.65,color=SLATE)
+    write(fig,.689,.110,f"Medians: {mid[0]:g} / {mid[1]:g} cells",size=6.65,color=SLATE)
+    method_legend(fig,.255,.035,TIMING_METHODS)
 
 
 def plot_queue(fig, evidence):
@@ -304,8 +305,7 @@ def plot_queue(fig, evidence):
     b.set(xlim=(-.38,3.38),ylim=(-7,222),xticks=(0,1,2,3),
           xticklabels=["1 worker","4 workers","1 worker","4 workers"],yticks=(0,50,100,150,200))
     b.set_ylabel("Queue wait (ms)")
-    b.axvspan(-.38,1.5,color=BLUE_BG,lw=0,zorder=0)
-    b.axvspan(1.5,3.38,color=TEAL_BG,lw=0,zorder=0)
+    b.axvline(1.5,color=GRID,lw=.60,zorder=0)
     for start,deadline in ((0,50),(2,200)):
         b.text(start+.50,213,f"{deadline} ms",ha="center",color=INK,weight="bold",size=7.1)
         # Small horizontal method offsets separate nearly identical values.
@@ -321,7 +321,7 @@ def plot_queue(fig, evidence):
 
 def plot_reversal(fig, evidence):
     write(fig,.032,.962,"Six native OpenNHP windows",size=7.25,weight="bold")
-    write(fig,.974,.962,"Teal rows: endpoint with the 8 s nominal prior lease",size=6.96,color=TEAL,ha="right")
+    write(fig,.974,.962,"Shaded rows: endpoint with the 8 s nominal prior lease",size=6.96,color=TEAL,ha="right")
     rule(fig,.027,.978,.932)
     for index,panel in enumerate(evidence):
         case,title,warm,marks,events,sums=panel
@@ -396,6 +396,82 @@ def plot_reversal(fig, evidence):
     method_legend(fig,.027,.053,markers)
 
 
+def prepare(root):
+    rq12 = root / "figure_design/tools/rq12"
+    scale = root / "evidence/tsc/scale"
+    queue = root / "evidence/tsc/queue_panel"
+    native = root / "research/lease_revocation_upgrade/native_hybrid_transfer/runs/20261203T061542Z-7387f12c/verified.json"
+    routing = load_module(root / "figure_design/tsc_polish/routing/receipts.py")
+    hybrid = routing.hyb_data(json.loads(native.read_bytes()))
+    scaling = load_module(scale / "draw_scale.py").figure_data(scale / "receipts.json",scale / "summary.json")
+    load_module(queue / "check_queue_grid.py").replay(queue / "receipts.json",queue / "summary.json")
+    qcells=json.loads((queue / "summary.json").read_bytes())["cells"]
+    queue_data={(r["deadline_ms"],r["rate"],r["workers"],r["method"]):r for r in qcells}
+    reversal = load_module(rq12 / "draw_lease_reversal.py").load(rq12 / "data")
+    assert hybrid[1][0]==54 and hybrid[2]==(435,440) and hybrid[3]==5410
+    assert [sum(hybrid[0][key]["parts"][:2]) for key,*_ in NATIVE_METHODS]==[58,58,52]
+    assert len(queue_data)==24 and all(r["offered"]==64 and r["feasible_at_parent_by_deadline"]==
+                                       r["exact_at_parent_by_deadline"] for r in queue_data.values())
+    assert sum(len(marks) for panel in reversal for marks in panel[3].values()) == 264
+    return {
+        "hybrid-native-tradeoff": (plot_native, hybrid, (native,)),
+        "binding-scale": (plot_scale, scaling, (scale/"receipts.json", scale/"summary.json")),
+        "queue-budget": (plot_queue, queue_data, (queue/"receipts.json", queue/"summary.json")),
+        "lease-reversal": (plot_reversal, reversal, (rq12/"data/native_lease_windows.jsonl",rq12/"data/lease-reversal-events.json")),
+    }
+
+def plot_ready(evidence):
+    """Select the plotted measurements without raw receipts or identifiers."""
+    outcomes, deltas, totals, matched, delta = evidence["hybrid-native-tradeoff"][1]
+    scale, setup, widths = evidence["binding-scale"][1]
+    queue = evidence["queue-budget"][1]
+    trace = evidence["lease-reversal"][1]
+    return {
+        "schema": "tsc-s5-s8-plot-data-v1",
+        "hybrid": {
+            "outcomes": {
+                key: {field: row[field] for field in ("parts", "calls", "times")}
+                for key, row in outcomes.items()
+            },
+            "paired_counts": sorted(deltas.items()), "added_totals": totals,
+            "matched": matched, "mean_elapsed_difference_s": delta,
+        },
+        "scale": {
+            "by_budget_ms": {
+                str(b): {
+                    key: {field: scale["by_budget_ms"][str(b)][key][field]
+                          for field in ("exact_within", "late", "feasible_within")}
+                    for key,*_ in TIMING_METHODS
+                }
+                for b in (10, 50)
+            },
+            "empirical_setup_p95_ms": setup,
+            "replay_checkable_gaps": widths,
+        },
+        "queue": [
+            {
+                "deadline_ms": deadline, "jobs_per_s": rate, "workers": worker,
+                "method": key, "exact_by_deadline": r["exact_at_parent_by_deadline"],
+                "queue_p95_ms": r["queue_p95_ms"],
+            } for (deadline,rate,worker,key),r in sorted(queue.items())
+        ],
+        "reversal": [
+            {
+                "condition": condition, "label": label, "prior_endpoint": prior,
+                "probes": {
+                    arm: [[endpoint, row[1], row[3]] for (_,endpoint),row in group.items()]
+                    for arm,group in marks.items()
+                },
+                "events": {
+                    arm: {field: data[field] for field in
+                          ("first_result_ns_from_origin", "second_request_ns_from_origin")}
+                    for arm,data in events.items()
+                },
+            } for condition,label,prior,marks,events,_ in trace
+        ],
+    }
+
+
 def prepare_plot_data(path):
     payload = json.loads(path.read_bytes())
     assert payload["schema"] == "tsc-s5-s8-plot-data-v1"
@@ -435,16 +511,21 @@ def prepare_plot_data(path):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--plot-data", type=Path,
-                        default=Path(__file__).with_name("s5-s8.json"),
-                        help="De-identified plot-ready JSON")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--archive", type=Path, help="Unpacked editable manuscript root")
+    source.add_argument("--plot-data", type=Path, help="De-identified plot-ready JSON")
+    parser.add_argument("--write-plot-data", type=Path, help="Export plot-only measurements from --archive")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--preview", type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     if args.preview:
         args.preview.mkdir(parents=True,exist_ok=True)
-    evidence = prepare_plot_data(args.plot_data)
+    evidence = prepare(args.archive) if args.archive else prepare_plot_data(args.plot_data)
+    if args.write_plot_data:
+        if not args.archive:
+            parser.error("--write-plot-data requires --archive")
+        args.write_plot_data.write_text(json.dumps(plot_ready(evidence),indent=2)+"\n")
     with plt.rc_context(STYLE):
         for stem,(plot,data,files) in evidence.items():
             fig=plt.figure(figsize=(WIDTH,HEIGHTS[stem]),facecolor=WHITE)

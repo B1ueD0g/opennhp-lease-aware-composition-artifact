@@ -1,6 +1,6 @@
 # Released figures
 
-This index covers the six main and eight supplementary figures in the v1.1.0 figure edition. Vector PDFs and editable SVGs have the same stem in `figures/`. See the [reproduction commands](README.md#regenerate-the-figures) for all 14 figures.
+This index covers the six main and eight supplementary figures in the v1.2.0 figure edition. Vector PDFs and editable SVGs have the same stem in `figures/`. See the [reproduction commands](README.md#regenerate-the-figures) for all 14 figures.
 
 | Panel set | SVG/PDF stem | Evidence or diagram type |
 | --- | --- | --- |

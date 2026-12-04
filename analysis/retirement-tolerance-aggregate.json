@@ -1,0 +1,156 @@
+[
+  {
+    "backend": "opennhp",
+    "sweep": [
+      {
+        "tolerance_ms": 25,
+        "matched_old_context_slots": 0,
+        "planned_old_context_slots": 105,
+        "bound_class_counts": {
+          "unknown_insufficient": 5
+        },
+        "unchanged_bound_count_vs_frozen_match": 0
+      },
+      {
+        "tolerance_ms": 50,
+        "matched_old_context_slots": 98,
+        "planned_old_context_slots": 105,
+        "bound_class_counts": {
+          "interval": 5
+        },
+        "unchanged_bound_count_vs_frozen_match": 5
+      },
+      {
+        "tolerance_ms": 75,
+        "matched_old_context_slots": 105,
+        "planned_old_context_slots": 105,
+        "bound_class_counts": {
+          "interval": 5
+        },
+        "unchanged_bound_count_vs_frozen_match": 5
+      },
+      {
+        "tolerance_ms": 100,
+        "matched_old_context_slots": 105,
+        "planned_old_context_slots": 105,
+        "bound_class_counts": {
+          "interval": 5
+        },
+        "unchanged_bound_count_vs_frozen_match": 5
+      },
+      {
+        "tolerance_ms": 150,
+        "matched_old_context_slots": 105,
+        "planned_old_context_slots": 105,
+        "bound_class_counts": {
+          "interval": 5
+        },
+        "unchanged_bound_count_vs_frozen_match": 5
+      },
+      {
+        "tolerance_ms": 180,
+        "matched_old_context_slots": 105,
+        "planned_old_context_slots": 105,
+        "bound_class_counts": {
+          "interval": 5
+        },
+        "unchanged_bound_count_vs_frozen_match": 5
+      },
+      {
+        "tolerance_ms": 250,
+        "matched_old_context_slots": 105,
+        "planned_old_context_slots": 105,
+        "bound_class_counts": {
+          "interval": 5
+        },
+        "unchanged_bound_count_vs_frozen_match": 5
+      },
+      {
+        "tolerance_ms": 500,
+        "matched_old_context_slots": 105,
+        "planned_old_context_slots": 105,
+        "bound_class_counts": {
+          "interval": 5
+        },
+        "unchanged_bound_count_vs_frozen_match": 5
+      }
+    ]
+  },
+  {
+    "backend": "nftables",
+    "sweep": [
+      {
+        "tolerance_ms": 25,
+        "matched_old_context_slots": 0,
+        "planned_old_context_slots": 105,
+        "bound_class_counts": {
+          "unknown_insufficient": 5
+        },
+        "unchanged_bound_count_vs_frozen_match": 0
+      },
+      {
+        "tolerance_ms": 50,
+        "matched_old_context_slots": 63,
+        "planned_old_context_slots": 105,
+        "bound_class_counts": {
+          "left_censored": 5
+        },
+        "unchanged_bound_count_vs_frozen_match": 3
+      },
+      {
+        "tolerance_ms": 75,
+        "matched_old_context_slots": 88,
+        "planned_old_context_slots": 105,
+        "bound_class_counts": {
+          "left_censored": 5
+        },
+        "unchanged_bound_count_vs_frozen_match": 5
+      },
+      {
+        "tolerance_ms": 100,
+        "matched_old_context_slots": 98,
+        "planned_old_context_slots": 105,
+        "bound_class_counts": {
+          "left_censored": 5
+        },
+        "unchanged_bound_count_vs_frozen_match": 5
+      },
+      {
+        "tolerance_ms": 150,
+        "matched_old_context_slots": 100,
+        "planned_old_context_slots": 105,
+        "bound_class_counts": {
+          "left_censored": 5
+        },
+        "unchanged_bound_count_vs_frozen_match": 5
+      },
+      {
+        "tolerance_ms": 180,
+        "matched_old_context_slots": 101,
+        "planned_old_context_slots": 105,
+        "bound_class_counts": {
+          "left_censored": 5
+        },
+        "unchanged_bound_count_vs_frozen_match": 5
+      },
+      {
+        "tolerance_ms": 250,
+        "matched_old_context_slots": 105,
+        "planned_old_context_slots": 105,
+        "bound_class_counts": {
+          "left_censored": 5
+        },
+        "unchanged_bound_count_vs_frozen_match": 5
+      },
+      {
+        "tolerance_ms": 500,
+        "matched_old_context_slots": 105,
+        "planned_old_context_slots": 105,
+        "bound_class_counts": {
+          "left_censored": 5
+        },
+        "unchanged_bound_count_vs_frozen_match": 5
+      }
+    ]
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "totals": {
+    "gated_static": 413,
+    "gated": 368,
+    "bundle": 240
+  },
+  "paired_directions": {
+    "decrease": 20,
+    "tie": 21,
+    "increase": 7
+  },
+  "by_maintenance_group": [
+    {
+      "tickets": 16,
+      "positions_saved_in_group": 20,
+      "positions_saved_when_omitting_group": 25
+    },
+    {
+      "tickets": 16,
+      "positions_saved_in_group": 19,
+      "positions_saved_when_omitting_group": 26
+    },
+    {
+      "tickets": 16,
+      "positions_saved_in_group": 6,
+      "positions_saved_when_omitting_group": 39
+    }
+  ],
+  "by_warm_member": [
+    {
+      "tickets": 16,
+      "positions_saved_in_group": 16,
+      "positions_saved_when_omitting_group": 29
+    },
+    {
+      "tickets": 16,
+      "positions_saved_in_group": 11,
+      "positions_saved_when_omitting_group": 34
+    },
+    {
+      "tickets": 16,
+      "positions_saved_in_group": 18,
+      "positions_saved_when_omitting_group": 27
+    }
+  ]
+}
