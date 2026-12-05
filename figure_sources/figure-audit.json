@@ -1,234 +1,268 @@
 {
-  "unchanged_plot_data": [
-    "figure_sources/diagrams/figure1-native-counts.json",
-    "figure_sources/main/mainplots-data.json",
-    "figure_sources/supp_first/data.json",
-    "figure_sources/supp_last/s5-s8.json"
-  ],
   "figures": {
     "paired-audit": {
       "figure": "1",
+      "manuscript_page": 2,
       "media_box_pt": [
         507.6,
         183.0
       ],
-      "editable_svg_text_elements": 46,
-      "pdf_text_spans": 46,
+      "editable_svg_text_elements": 49,
+      "pdf_text_spans": 53,
+      "minimum_exported_label_pt": 8.1,
       "pdf_fonts": [
         "Arial-BoldMT",
-        "ArialMT"
+        "ArialMT",
+        "CourierNewPS-BoldMT",
+        "CourierNewPSMT"
       ],
-      "pdf_sha256": "25b481db743b3d4d66bb85f67c55f352dcab34c2f643232d9a92b009ca4493d5",
-      "svg_sha256": "d2339bb9e832de40e32f916a674c1bf03ea924ce7d2b05eb88464f8b75d17c06",
+      "pdf_sha256": "a5bca9dbf796a6c4322a91b8e8d5ed85075864dfb3ca4f2e3d1dfdd184762e43",
+      "svg_sha256": "b4559f21b92a8d15c122357dfe4dcd4fdeb08956ecc8a4f498719a56464ae90a",
       "no_raster": true
     },
     "management": {
       "figure": "2",
+      "manuscript_page": 2,
       "media_box_pt": [
         507.6,
         224.0
       ],
       "editable_svg_text_elements": 42,
-      "pdf_text_spans": 42,
+      "pdf_text_spans": 45,
+      "minimum_exported_label_pt": 8.1,
       "pdf_fonts": [
         "Arial-BoldMT",
-        "ArialMT"
+        "ArialMT",
+        "CourierNewPS-BoldMT",
+        "CourierNewPSMT"
       ],
-      "pdf_sha256": "e4cb013056ba25dda73e54b2ecefeba9377548934d354105e79d9cb73e3d8eab",
-      "svg_sha256": "d30a77471f2215c52f920b2b0923e6df8aa3af15946bf57c6b1574eaf41c4ea8",
+      "pdf_sha256": "87d5a52194ad078f961fc48b4613ea3b6467c88384521bcba5b1f1b2f263a68c",
+      "svg_sha256": "f8e060b880fbd8713ae575de537b98fe039b45f33666c44b3c49703ac7c77c92",
       "no_raster": true
     },
     "catalog-cost": {
       "figure": "3",
+      "manuscript_page": 7,
       "media_box_pt": [
         507.6,
         174.24
       ],
-      "editable_svg_text_elements": 47,
-      "pdf_text_spans": 47,
+      "editable_svg_text_elements": 57,
+      "pdf_text_spans": 56,
+      "minimum_exported_label_pt": 7.85,
       "pdf_fonts": [
         "Arial-BoldMT",
         "ArialMT"
       ],
-      "pdf_sha256": "e77368f90d51ec31d9817ac96e0958c8087345475ccdb8352dc1e67fb14642a2",
-      "svg_sha256": "e3bffb7e0102595516b3231bb6c3aaf1b31456d3f837fe35be11c7f6a650db8c",
+      "pdf_sha256": "94207610c6e0e9f6070bef61bdb0e6ba807f2fa33ec048c4c317e3c077a6c475",
+      "svg_sha256": "68eccfd6f9ac48a61e07a94c3393b4664a1bfe17281eac0fb4b371bb3204cf53",
       "no_raster": true
     },
     "native-binding": {
       "figure": "4",
+      "manuscript_page": 8,
       "media_box_pt": [
         507.6,
         187.92
       ],
-      "editable_svg_text_elements": 60,
-      "pdf_text_spans": 60,
+      "editable_svg_text_elements": 47,
+      "pdf_text_spans": 47,
+      "minimum_exported_label_pt": 7.9,
       "pdf_fonts": [
         "Arial-BoldMT",
         "ArialMT"
       ],
-      "pdf_sha256": "b742eaac811a0bef1459250d8482631692223e7798c3f3bd07bc6cb132e408da",
-      "svg_sha256": "2f39d646804055e75412d1da2399fbb0787e1f9fd5705387eb2564689b402672",
+      "pdf_sha256": "ddcc774b9f12acba4d284640471672cfebe8cbb1e5e6df270ab6eba5b50ecacb",
+      "svg_sha256": "2077d202cefe3af864225c9956668ac415d56ba3c49084326e2958089cbfd379",
       "no_raster": true
     },
     "p2-workflows": {
       "figure": "5",
+      "manuscript_page": 9,
       "media_box_pt": [
         507.6,
         178.56
       ],
-      "editable_svg_text_elements": 58,
-      "pdf_text_spans": 56,
+      "editable_svg_text_elements": 54,
+      "pdf_text_spans": 54,
+      "minimum_exported_label_pt": 7.85,
       "pdf_fonts": [
         "Arial-BoldMT",
         "ArialMT"
       ],
-      "pdf_sha256": "3fcad9d79c7a282a5d9c9eeef700c25499f98f50580977b64aadd3e61a1c4e14",
-      "svg_sha256": "76d3eba74f92c1f927e0675cee1f84c58508b58e9042efdbea6430216377b43f",
+      "pdf_sha256": "6652d051b2bf8af5e333d755791c0a039388245e0baae3460ab73ef7c3f05b6e",
+      "svg_sha256": "8e4405fd1d1a6b353cf765fe72a716b143558935532d5616fe06ed15721cd196",
       "no_raster": true
     },
     "anytime": {
       "figure": "6",
+      "manuscript_page": 10,
       "media_box_pt": [
         507.6,
         181.44
       ],
-      "editable_svg_text_elements": 61,
-      "pdf_text_spans": 61,
+      "editable_svg_text_elements": 66,
+      "pdf_text_spans": 66,
+      "minimum_exported_label_pt": 7.9,
       "pdf_fonts": [
         "Arial-BoldMT",
         "ArialMT"
       ],
-      "pdf_sha256": "25f326e1120989eb286d737dfcf33aa5228054aef5d18b3bd9b29ee163960543",
-      "svg_sha256": "1cc4eaa958f6748faab7e982ffd038470b5085c595f9d515ccf3b75b2446e312",
+      "pdf_sha256": "5b45962422eb845a220ec4ef2cfd15e32caef861173138276830d8ee2796c07e",
+      "svg_sha256": "da408c293621abaa5bf755aa1725ba530ea1bf6b79bb04cb50951abe9a1a7662",
       "no_raster": true
     },
     "load-retest": {
       "figure": "S1",
+      "manuscript_page": 2,
       "media_box_pt": [
         507.6,
         167.04
       ],
-      "editable_svg_text_elements": 61,
-      "pdf_text_spans": 61,
+      "editable_svg_text_elements": 53,
+      "pdf_text_spans": 53,
+      "minimum_exported_label_pt": 8.0,
       "pdf_fonts": [
         "Arial-BoldMT",
         "ArialMT"
       ],
-      "pdf_sha256": "b6ca57007d8154edea9bdc011f59871f6555dd39940f44b6d6023ccfe8ef8a9c",
-      "svg_sha256": "0b67e23208aef066bcc4892627be4abf36b6a43fcce8fde3bd91bd9ee68957ba",
+      "pdf_sha256": "c43331dabc661ba0c71a6e27cd2e4fd5e77986cdc4e616fa2e51566475764853",
+      "svg_sha256": "008f7664038869eb8da216012ae3cca2e92d88e4e7ced72dcaddf40f4585689a",
       "no_raster": true
     },
     "retirement": {
       "figure": "S2",
+      "manuscript_page": 3,
       "media_box_pt": [
         507.6,
         185.76
       ],
-      "editable_svg_text_elements": 59,
-      "pdf_text_spans": 59,
+      "editable_svg_text_elements": 73,
+      "pdf_text_spans": 73,
+      "minimum_exported_label_pt": 8.0,
       "pdf_fonts": [
         "Arial-BoldMT",
         "ArialMT"
       ],
-      "pdf_sha256": "a2519bf0e62790159ff68c1344d89d5830ab31bbad02a08201a4ad608958b287",
-      "svg_sha256": "842dd2e77f3635314ebb3a83a960282d1efe168b3fdfd3c294764d781f75b255",
+      "pdf_sha256": "ceda86a8a2fb8f2b4c1cdadf4193fe2070367db072444bd860e3f68a9ecef675",
+      "svg_sha256": "765fb7f4bafe6a3173fdf6faadb316d32751b08bfa269cb4a395b112c939fbdb",
       "no_raster": true
     },
     "budget-sweep": {
       "figure": "S3",
+      "manuscript_page": 4,
       "media_box_pt": [
         507.6,
         177.84
       ],
-      "editable_svg_text_elements": 65,
-      "pdf_text_spans": 65,
+      "editable_svg_text_elements": 71,
+      "pdf_text_spans": 71,
+      "minimum_exported_label_pt": 8.0,
       "pdf_fonts": [
         "Arial-BoldMT",
         "ArialMT"
       ],
-      "pdf_sha256": "a45795f2fe0c2607aced1b696c12cfc171358522a46503fa628dfc7e958f506d",
-      "svg_sha256": "faf9b981cf16de9478e8ab33179de8ea6eabfc361e18223629a96402664e8b74",
+      "pdf_sha256": "9346aaca59cb5be012ab01e5e16876bdc1a47d3d2aa0a8c953b3f0897f3aa3f3",
+      "svg_sha256": "e0da1bedf600c2fb72f46818a74ae23f527395bf7d6fbffa97ac92de69bd8132",
       "no_raster": true
     },
     "composition-replay": {
       "figure": "S4",
+      "manuscript_page": 5,
       "media_box_pt": [
         507.6,
         200.88
       ],
-      "editable_svg_text_elements": 66,
-      "pdf_text_spans": 66,
+      "editable_svg_text_elements": 69,
+      "pdf_text_spans": 69,
+      "minimum_exported_label_pt": 8.0,
       "pdf_fonts": [
         "Arial-BoldMT",
         "ArialMT"
       ],
-      "pdf_sha256": "2bed4f9f94738e56c15edc3e8982401acefbe57ca3d81f90087d99f1b36d076e",
-      "svg_sha256": "eb559d656b0e9acf1d055fd99f317952ebcb0a76c5c54dab5e1fa1cf76293dad",
+      "pdf_sha256": "65ed5540abc1733b39fc3775983f64a0047d9cb979bd1b4f86a759d1251142fc",
+      "svg_sha256": "1725679fd350ba339a9549ff8374cae1dd4d385d2a4dabbc6d1fb26493a93209",
       "no_raster": true
     },
     "hybrid-native-tradeoff": {
       "figure": "S5",
+      "manuscript_page": 5,
       "media_box_pt": [
         507.6,
         208.8
       ],
-      "editable_svg_text_elements": 62,
-      "pdf_text_spans": 62,
+      "editable_svg_text_elements": 73,
+      "pdf_text_spans": 73,
+      "minimum_exported_label_pt": 7.6,
       "pdf_fonts": [
         "Arial-BoldMT",
         "ArialMT"
       ],
-      "pdf_sha256": "65f1508e5cb934bf61462b8832dc9aa99907fcb44234fc53443e49c926d8fc22",
-      "svg_sha256": "f99887f86de5875bb13d5a1f7b5afb79fcea60cc11179d305bd5786d004f8e52",
+      "pdf_sha256": "108c7577169ef89ee9bb1ce76a20d468418c3cbc57078814613f8f43140c7df2",
+      "svg_sha256": "f01fc8407439306f45447cb64cdedf4cc5a33c4441716e2146382ff9b3176813",
       "no_raster": true
     },
     "binding-scale": {
       "figure": "S6",
+      "manuscript_page": 6,
       "media_box_pt": [
         507.6,
         194.4
       ],
-      "editable_svg_text_elements": 54,
-      "pdf_text_spans": 54,
+      "editable_svg_text_elements": 53,
+      "pdf_text_spans": 53,
+      "minimum_exported_label_pt": 7.6,
       "pdf_fonts": [
         "Arial-BoldMT",
         "ArialMT"
       ],
-      "pdf_sha256": "929f0a03ac6f5c99f138392e9052a558db4ec2a3e49f4569e927bb87838a92ea",
-      "svg_sha256": "2a1ebe16460f8651245ec96f2de1ee5891895197bbc3fad06957c92fe59c82d6",
+      "pdf_sha256": "c6148869e2f4abb5794e4fb58071b89b454dc92e147d0db93e9b864e64f72e48",
+      "svg_sha256": "a277e407b204357fc265fa5f3ff6fc7aeca0d95746019946b187c577a7ddc2bb",
       "no_raster": true
     },
     "queue-budget": {
       "figure": "S7",
+      "manuscript_page": 6,
       "media_box_pt": [
         507.6,
         178.56
       ],
       "editable_svg_text_elements": 64,
       "pdf_text_spans": 64,
+      "minimum_exported_label_pt": 7.6,
       "pdf_fonts": [
         "Arial-BoldMT",
         "ArialMT"
       ],
-      "pdf_sha256": "6b69e7101abec933d3c0558871db38bae32843588c27980c2d8bc5a91c060cf1",
-      "svg_sha256": "151b661aeb1c0835e45fe1449fa3187e031bf4dbaea87edf5a6b5a85926303dd",
+      "pdf_sha256": "fa782000aff23dd09c312f1ea2686a4a379ca70d742b1c250e930901a74ceea4",
+      "svg_sha256": "6f3f0820e27167ddffb4844d85412f051977fab4bfde3fdb462ede7cd182c37a",
       "no_raster": true
     },
     "lease-reversal": {
       "figure": "S8",
+      "manuscript_page": 9,
       "media_box_pt": [
         507.6,
         234.0
       ],
-      "editable_svg_text_elements": 61,
-      "pdf_text_spans": 61,
+      "editable_svg_text_elements": 65,
+      "pdf_text_spans": 65,
+      "minimum_exported_label_pt": 7.6,
       "pdf_fonts": [
         "Arial-BoldMT",
         "ArialMT"
       ],
-      "pdf_sha256": "d8cb79e9539e31c374d20ea87ee74e5f9ceaabe6165de87adcce4adcc6ccff99",
-      "svg_sha256": "f5caa44726c443e48635d5f57c90a0c1307687bc5720a28382d2be35fd7f6e34",
+      "pdf_sha256": "ea6d6117729b67974e89eb1a41ffcf55521da8f77f132976ed21583f13c35035",
+      "svg_sha256": "569f832aeb07e979a7ed299cabff66dc4c8b469c5737b1ea7a6752955e8a6d12",
       "no_raster": true
     }
+  },
+  "frozen_plot_inputs": {
+    "figure_sources/diagrams/figure1-native-counts.json": "64c4c2feb1918fac07bd054c56df6a232e81534865051e6e7d0e201b9e5c8bfc",
+    "figure_sources/main/mainplots-data.json": "37d9c01c2fd25328aea4d568ef6e2c382910e31f87053878b465ca57f79f6339",
+    "figure_sources/main/native-ticket-pairs.json": "e597afcd62e9fb95be169169085710e59716f07e001d6a7e1d741ada8ce5060d",
+    "figure_sources/supp_first/data.json": "6499cef881d83f022c1660d7c5b40d58df5f6d7efd248330f858e6b4b8448139",
+    "figure_sources/supp_last/s5-s8.json": "246a4c3525a85d373e439bbe9ccb059095831ba54993db4bab950ab5d30bbb27",
+    "figure_sources/main/catalog-trace-extrema.json": "f23011ba5d78392cff35de2009e6cb93b1017dcc7c4057f49ec08aaa92f1e466"
   }
 }

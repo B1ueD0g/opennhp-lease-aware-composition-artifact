@@ -11,252 +11,213 @@ import cairosvg
 from diagram_primitives import Art, Bound
 
 W = 507.6
-INK, AXIS, RULE, WHITE = "#172635", "#485A6B", "#DDE5ED", "#FFFFFF"
-BLUE, TEAL, CLAY, VIOLET = "#25466A", "#28796E", "#B75D3F", "#766593"
-SLATE = "#68778B"
-ICE, MINT, SAND, MIST = "#E9F0F6", "#E8F3EF", "#F8EEEA", "#F2F6F9"
+INK, SLATE, RULE, WHITE = "#182535", "#586674", "#CBD4DC", "#FFFFFF"
+BLUE, TEAL, COPPER, PLUM = "#235A73", "#17665E", "#A64B34", "#61557F"
+LIGHT, ICE, MINT, SAND = "#F3F6F8", "#EAF2F5", "#EBF4F1", "#F8EFEB"
 HERE = Path(__file__).resolve().parent
 
 
-def heading(art, x, y, letter, title, color=BLUE, tint=ICE, width=None):
-    if width:
-        art.line(x, y + 18, x + width - 7, y + 18, RULE, .74)
-    art.rect(x, y+1, 3, 11, color, radius=1.3)
-    art.text(x + 8, y + 10.3, letter, 10, color, True)
-    art.text(x + 20.5, y + 10, title, 9.57, INK, True)
+def heading(art, x, y, letter, title):
+    art.text(x, y, letter, 10.5, INK, True)
+    art.text(x + 14, y, title, 9.65, INK, True)
+
+
+def record(art, x, y, width, height, title, lines=(), *, fill=WHITE, stroke=RULE, accent=INK):
+    """Draw a record with a label and one or two short fields."""
+    art.rect(x, y, width, height, fill, stroke, .65, radius=1.6)
+    fit = Bound(x + 5.5, y + 2, x + width - 3.5, y + height - 1)
+    art.text(x + 6, y + 10.5, title, 8.7, accent, True, fit=fit)
+    for index, (line, mono) in enumerate(lines):
+        art.text(x + 6, y + 20.4 + 9.6 * index, line, 8.1, SLATE, fit=fit, mono=mono)
+
+
+def centered(art, x, y, label, size=8.2, color=INK, bold=False, mono=False):
+    art.text(x, y, label, size, color, bold, "middle", mono=mono)
+
+
+def outcome(art, x, y, success=True):
+    color = TEAL if success else COPPER
+    art.circle(x, y - 2.7, 3.7, WHITE, color, .85)
+    if success:
+        art.path(f"M {x - 1.7} {y - 2.7} l 1.1 1.1 l 2.1 -2.4", color, .92)
+    else:
+        art.line(x - 1.65, y - 2.7, x + 1.65, y - 2.7, color, .92)
+    art.text(x + 6.5, y, "Success" if success else "Denial", 8.2, INK)
 
 
 def paired():
     art = Art(
         W, 183, "Matched probes attribute added reachability",
-        "Two equivalent bindings return the same result. Paired fresh connections distinguish "
-        "prior access from the increment due to a tested admission. Switching the prior "
-        "auxiliary lease reverses the measured ranking in the representative pair.",
+        "Report and detail produce the same verified total. Execution and omission compare "
+        "fresh connections at matched endpoints and times. The added positions for report "
+        "and detail reverse when the prior auxiliary lease changes.",
     )
+    for x, right in ((8, 136), (149, 330), (343, 499)):
+        art.line(x, 22, right, 22, RULE, .75)
+    for x in (142.5, 336.5):
+        art.line(x, 27, x, 176, RULE, .6)
 
-    art.line(143.7, 31, 143.7, 173, RULE, .60)
-    art.line(316, 31, 316, 173, RULE, .60)
     with art.group("equivalent-bindings"):
-        heading(art, 8, 8, "a", "Two equivalent bindings", width=136)
-        art.text(9, 36, "Task: total for cohort B", 8.25, AXIS)
+        heading(art, 8, 16, "a", "Equivalent task bindings")
+        art.rect(8, 31, 128, 20, LIGHT, RULE, .65, radius=1.6)
+        centered(art, 72, 44, "Task · cohort B total", 8.8, INK, True)
+        for x in (38, 106):
+            art.arrow([(72, 51), (72, 57), (x, 57), (x, 64)], SLATE, .87, head=3.7)
 
-        for x, route, value, auxiliary, color, tint, icon in [
-            (10, "Report", "7", "Auxiliary x", BLUE, ICE, "report"),
-            (77, "Detail", "3 + 4", "Auxiliary y", CLAY, SAND, "detail"),
-        ]:
-            art.rect(x + 3, 48.5, 57, 39, tint, color, .44, radius=3)
-            art.path(f"M {x+55} 46 l 4 3 v 35.5 l -4 -2 z",color,.27,fill=tint)
-            art.rect(x, 45.5, 57, 39, WHITE, color, .72, radius=3)
-            art.icon(icon, x + 5.3, 50.7, color, size=11.3)
-            art.text(x + 20, 60, route, 8.5, INK, True,
-                     fit=Bound(x + 20, 49, x + 55, 63))
-            art.text(x + 28.5, 72, value, 10.7, color, True, "middle")
-            art.text(x + 28.5, 81.5, auxiliary, 7.55, AXIS, anchor="middle")
-            art.line(x + 28.5, 87.5, x + 28.5, 94.5, SLATE, .77)
-        art.line(38.5, 94.5, 105.5, 94.5, SLATE, .77)
-        art.arrow([(72, 94.5), (72, 106)], TEAL, .94, head=4)
-        art.rect(18, 106, 108, 23, MINT, TEAL, .67, radius=4)
-        art.icon("receipt", 24, 111.5, TEAL, size=11)
-        art.text(39, 120.8, "Verified total = 7", 8.65, INK, True)
-
-        art.rect(8, 142, 127, 34, SAND, radius=4)
-        art.circle(14.8, 151.9, 3.5, WHITE, CLAY, .85)
-        art.line(14.8, 150.2, 14.8, 152.2, CLAY, .80)
-        art.circle(14.8, 153.35, .43, CLAY)
-        art.text(22, 155, "ACK + connection succeeds", 8.1, INK)
-        art.text(22, 168, "Which admission opened it?", 7.65, AXIS)
+        for x, title, field, auxiliary in (
+            (8, "Report", "7", "Auxiliary x"),
+            (76, "Detail", "3 + 4", "Auxiliary y"),
+        ):
+            art.rect(x, 64, 60, 44, WHITE, RULE, .7, radius=1.6)
+            art.rect(x + .4, 64.5, 59.2, 14, ICE)
+            centered(art, x + 30, 74.7, title, 8.65, BLUE, True)
+            centered(art, x + 30, 91.7, field, 11.3, INK, True, mono=True)
+            centered(art, x + 30, 103.6, auxiliary, 8.1, SLATE)
+            art.line(x + 30, 108, x + 30, 116, SLATE, .87)
+        art.line(38, 116, 106, 116, SLATE, .87)
+        art.arrow([(72, 116), (72, 124)], TEAL, .95, head=4)
+        art.rect(8, 124, 128, 20, MINT, TEAL, .7, radius=1.6)
+        centered(art, 72, 137.4, "Verified total = 7", 9.05, TEAL, True)
+        art.line(8, 152, 136, 152, RULE, .65)
+        art.text(8, 163, "ACK + successful connection", 8.4, INK)
+        art.text(8, 174, "Which grant opened access?", 8.25, COPPER, True)
 
     with art.group("matched-position-attribution"):
-        heading(art, 150, 8, "b", "Match endpoint and time", width=165)
-        art.text(151, 36, "Illustration: two matched positions", 8.25, AXIS)
-        art.rect(150, 46, 161, 82, WHITE, RULE, .73, radius=3)
-        art.rect(151, 47, 159, 17, MIST, radius=2)
-        art.rect(204, 65, 53, 62, MINT)
-        art.rect(257, 65, 53, 62, SAND)
-        art.rect(204, 105, 53, 23, "#D2E6DF")
-        art.rect(257, 105, 53, 23, "#F2DED6")
-        for x in (204, 257):
-            art.line(x, 47, x, 128, RULE, .58)
-        for y in (64, 84.5, 105):
-            art.line(150, y, 311, y, RULE, .63)
-        for x, label in ((230.5, "Position 1"), (283.5, "Position 2")):
-            art.text(x, 58.1, label, 8.1, INK, True, "middle")
-        for text, y in (("Execution", 77), ("Omission", 98), ("Attribution", 119)):
-            art.text(155, y, text, 8.3, INK, text == "Attribution")
-
-        def observation(x, y, denies=False):
-            color = CLAY if denies else TEAL
-            art.circle(x, y-2.6, 3.5, WHITE, color, .8)
-            if denies:
-                art.line(x-1.55, y-2.6, x+1.55, y-2.6, color, .9)
-            else:
-                art.path(f"M {x-1.6} {y-2.7} l 1 1.1 l 2.1 -2.2", color, .85)
-            art.text(x + 6.9, y, "Denial" if denies else "Success", 8.0, INK)
-
-        for x in (211.8, 264.8):
-            observation(x, 77)
-            observation(x, 98, x == 264.8)
-        art.text(230.5, 119.4, "0 added", 8.65, TEAL, True, "middle")
-        art.text(283.5, 119.4, "1 added", 8.65, CLAY, True, "middle")
-        art.line(151, 140, 310, 140, RULE, .65)
-        art.text(151, 155, "Same prior lease and intake", 8.1, INK, True)
-        art.text(151, 168, "Omit tested admission and read", 7.85, AXIS)
+        heading(art, 149, 16, "b", "Matched probe observations")
+        art.text(149, 37, "Illustration · same endpoint and probe slot", 8.3, SLATE)
+        art.rect(149, 44, 181, 98, WHITE, RULE, .7, radius=1.6)
+        art.rect(149.4, 44.5, 180.2, 15.5, LIGHT)
+        centered(art, 239.5, 55, "Same prior lease and intake", 8.45, TEAL, True)
+        art.rect(204, 116, 62, 25.5, MINT)
+        art.rect(266, 116, 63.6, 25.5, SAND)
+        for x in (204, 266):
+            art.line(x, 60, x, 142, RULE, .65)
+        for y in (60, 77, 97, 116):
+            art.line(149, y, 330, y, RULE, .65)
+        art.text(155, 71.5, "Arm", 8.2, SLATE, True)
+        centered(art, 235, 71.5, "Position 1", 8.2, SLATE, True)
+        centered(art, 298, 71.5, "Position 2", 8.2, SLATE, True)
+        art.text(155, 90.5, "Execution", 8.45, INK, True)
+        art.text(155, 110, "Omission", 8.45, INK, True)
+        art.text(155, 131.6, "Attribution", 8.35, INK, True)
+        for x in (216, 278):
+            outcome(art, x, 90.5)
+            outcome(art, x, 110, success=(x == 216))
+        centered(art, 235, 126.4, "Prior access", 8.3, TEAL, True)
+        centered(art, 298, 126.4, "Added access", 8.3, COPPER, True)
+        centered(art, 235, 137, "0 added", 8.2, TEAL, mono=True)
+        centered(art, 298, 137, "1 added", 8.2, COPPER, mono=True)
+        art.text(149, 157, "Omission skips the tested admission and read.", 8.3, SLATE)
+        art.text(149, 170, "Denial requires enforcement evidence.", 8.3, SLATE)
 
     with art.group("native-reversal"):
-        heading(art, 324, 8, "c", "Preferred binding reverses", width=180)
-        art.text(324, 36, "Native OpenNHP: added probe slots", 8.25, AXIS)
+        heading(art, 343, 16, "c", "Exposure ranking reverses")
+        art.text(343, 37, "Execution-only successes", 8.3, SLATE)
         data = json.loads((HERE / "figure1-native-counts.json").read_text())["cases"]
-        cases = ("P06", "P04")
-        counts = tuple(tuple(len(data[case]["added_by_arm"][arm])
-                             for arm in ("force_report", "force_detail"))
-                       for case in cases)
-        denom = data[cases[0]]["matched_positions_per_route"]
-        assert counts == ((3, 9), (9, 3))
-        assert denom == 44 and all(data[case]["matched_positions_per_route"] == denom for case in cases)
-        plot_left, plot_right, floor = 342, 496, 113
-        x_values = (376, 462)
-
-        def y_of(value):
-            return floor - value * 6.85
-
-        for tick in (0, 3, 6, 9):
-            y = y_of(tick)
-            if tick:
-                art.line(plot_left, y, plot_right, y, RULE, .50)
-            art.line(plot_left - 3, y, plot_left, y, AXIS, .60)
-            art.text(plot_left - 6, y + 2.7, str(tick), 8.0, AXIS, anchor="end")
-        art.rect(plot_left, y_of(3)-5.2, plot_right-plot_left, 10.4, ICE, radius=1.2)
-        art.line(plot_left, 45, plot_left, floor, AXIS, .70)
-        art.line(plot_left, floor, plot_right, floor, AXIS, .70)
-        for i, (label, color, dash) in enumerate((("Report", BLUE, None), ("Detail", CLAY, "3.7 2.6"))):
-            y_values = tuple(y_of(values[i]) for values in counts)
-            art.line(x_values[0], y_values[0], x_values[1], y_values[1], color, 1.65, dash)
-            for j, (x, y) in enumerate(zip(x_values, y_values, strict=True)):
-                if i:
-                    art.diamond(x, y, 3.25, color)
-                else:
-                    art.circle(x, y, 3.2, WHITE, color, 1.18)
-                art.text(x + (8 if j else -8), y + 3, str(counts[j][i]), 9.0, INK, True,
-                         "start" if j else "end")
-            leg_x = 359 + i * 72
-            art.line(leg_x, 153, leg_x + 18, 153, color, 1.5, dash)
-            if i:
-                art.diamond(leg_x + 9, 153, 3.0, color)
-            else:
-                art.circle(leg_x + 9, 153, 2.75, WHITE, color, 1.08)
-            art.text(leg_x + 23, 156, label, 8.25, INK)
-        for x, case, name in zip(x_values, cases, ("Report", "Detail"), strict=True):
-            art.rect(x - 37.5, 115.5, 75, 27, MINT, radius=2.5)
-            art.line(x, floor, x, floor + 3, AXIS, .6)
-            art.text(x, 128, f"{name} auxiliary", 8.0, INK, anchor="middle")
-            art.text(x, 139, f"Pre-opened ({case})", 7.8, AXIS, anchor="middle")
-        art.text(414, 173, f"{denom} matched positions per route and condition",
-                 7.95, AXIS, anchor="middle")
+        for case, endpoint, expected, y in (
+            ("P06", "x", (3, 9), 45),
+            ("P04", "y", (9, 3), 101),
+        ):
+            evidence = data[case]
+            counts = tuple(len(evidence["added_by_arm"][arm])
+                           for arm in ("force_report", "force_detail"))
+            assert counts == expected == tuple(evidence["measured_counts_report_detail"])
+            assert evidence["matched_positions_per_route"] == 44
+            art.rect(343, y, 156, 49, WHITE, RULE, .65, radius=1.6)
+            art.rect(343.4, y + .45, 155.2, 14.5, LIGHT)
+            art.text(349, y + 10.5, f"Prior lease covers {endpoint}", 8.45, TEAL, True)
+            art.text(493, y + 10.5, case, 8.1, SLATE, anchor="end", mono=True)
+            x_orig = 383
+            art.line(x_orig, y + 19, x_orig, y + 45, RULE, .65)
+            for index, (route, count) in enumerate(zip(("Report", "Detail"), counts, strict=True)):
+                y_bar = y + 21 + 14 * index
+                art.text(349, y_bar + 6.5, route, 8.3, INK)
+                width = count * 10.35
+                art.rect(x_orig, y_bar, width, 7, SAND, COPPER, .65)
+                art.text(x_orig + width + 5.5, y_bar + 6.5, str(count), 8.4,
+                         COPPER, True, mono=True)
+        art.text(343, 164, "44 matched positions", 8.3, SLATE)
+        art.text(343, 175, "per route and condition", 8.3, SLATE)
     return art
-
-
-def node(art, x, y, width, height, title, note, icon=None, accent=SLATE, layered=False):
-    if layered:
-        art.rect(x + 1.65, y + 1.65, width, height, ICE, accent, .5, radius=3.5)
-    art.rect(x, y, width, height, WHITE, accent if layered else RULE,
-             .75, radius=3.5)
-    center = x + width / 2
-    if layered:
-        art.line(x+5, y+height-2.1, x+width-5, y+height-2.1, accent, .82)
-    if icon:
-        art.rect(x+3.5, y+3.0, 13.6, 13.6, ICE if accent==BLUE else MIST, radius=2.6)
-    if icon:
-        art.icon(icon, x + 5.2, y + 4.8, accent, size=10)
-        art.text(x + 19, y + 13, title, 8.45, INK, True,
-                 fit=Bound(x+19,y+1,x+width-2,y+height-1))
-    else:
-        art.text(center, y + 13, title, 8.45, INK, True, "middle",
-                 fit=Bound(x+2,y+1,x+width-2,y+height-1))
-    art.text(center, y + height - 5.1, note, 7.8, AXIS, anchor="middle",
-             fit=Bound(x+2,y+1,x+width-2,y+height-1))
 
 
 def management():
     art = Art(
         W, 224, "Receipt-gated routing and independent boundary evidence",
-        "A contract and a verified receipt gate each tool call. The planner binds it using live "
-        "lease bounds. Native admission, trusted cancellation, and independent paired audit "
-        "have separate lanes.",
+        "A verified receipt and contract constrain a typed capability before the planner "
+        "selects an approved binding under trusted lease bounds. The native agent, server "
+        "and access controller exchange admission messages. Trusted cancellation invalidates "
+        "dispatch and issues a retirement request. The paired audit is independent.",
     )
-    with art.group("lanes"):
-        art.rect(7, 3, 494, 63, ICE, RULE, .52, radius=5)
-        art.rect(7, 95, 494, 66, MIST, RULE, .52, radius=5)
-        art.rect(7, 166, 494, 17.5, SAND, RULE, .52, radius=4)
-        art.rect(7, 188, 494, 32, MINT, RULE, .52, radius=5)
-        art.rect(7.7, 189.3, 1.7, 29.4, TEAL, radius=1.1)
 
     with art.group("online-routing"):
-        heading(art, 12, 8, "a", "Receipt-gated routing", color=BLUE)
-        art.text(496, 17.8, "Scope and task generation checked", 7.8, BLUE, anchor="end")
-        for x, width, title, note, icon in [
-            (12, 88, "Task input", "Contract + receipt", "receipt"),
-            (112, 99, "Propose tool", "Text or gated LLM", "selector"),
-            (223, 91, "Check policy", "Scope + generation", "dispatch"),
-            (328, 90, "Bind group", "Route + cost bounds", "route"),
-            (431, 65, "Lease state", "Live [L, H]", None),
-        ]:
-            node(art, x, 26, width, 33, title, note, icon, BLUE,
-                 layered=title in {"Bind group", "Lease state"})
-        for left, right in [(100, 112), (211, 223), (314, 328)]:
-            art.arrow([(left, 42), (right, 42)], BLUE, 1.0, head=3.65)
-        art.arrow([(431, 42), (418, 42)], BLUE, 1.0, head=3.65)
-        art.arrow([(12, 127), (4, 127), (4, 79), (267.5, 79), (267.5, 59)],
-                  TEAL, .91, "3.5 2.3", head=3.75)
-        art.text(13, 75.3, "Verified business receipt", 8.15, TEAL)
-        art.arrow([(373, 59), (373, 92), (449, 92), (449, 114)],
-                  BLUE, 1.0, head=4)
-        art.text(413, 88, "Approved group", 8.15, INK, anchor="middle")
-        art.arrow([(486, 114), (486, 59)], TEAL, .91, "3.5 2.3", head=3.75)
-        art.text(477, 74, "Trusted grant records", 8, TEAL, anchor="end")
+        heading(art, 8, 15, "a", "Receipt-gated authorization and planning")
+        art.line(8, 20, 499, 20, RULE, .7)
+        art.rect(138, 23.5, 361, 55, LIGHT, RULE, .7, radius=2)
+        art.text(493, 34, "Trusted dispatch boundary", 8.15, BLUE, True, "end")
+
+        art.rect(147, 25.5, 106, 12, WHITE, RULE, .65, radius=1.15)
+        centered(art, 200, 34.15, "Contract + verified receipt", 8.15, TEAL, True)
+        art.arrow([(200, 37.5), (200, 42.5)], TEAL, .86, head=3.3)
+
+        record(art, 8, 42.5, 112, 33, "Typed capability",
+               (("operation / object", True), ("Text or gated LLM", False)))
+        record(art, 147, 42.5, 106, 33, "Authorize call",
+               (("Principal + scope", False), ("Active generation", False)), stroke=BLUE, accent=BLUE)
+        record(art, 271, 42.5, 117, 33, "Deterministic planner",
+               (("Select approved group", False), ("Bound exposure cost", False)), stroke=BLUE, accent=BLUE)
+        record(art, 410, 42.5, 82, 33, "Lease bounds",
+               (("Trusted grants", False), ("[L, H]", True)), stroke=TEAL, accent=TEAL)
+        for left, right in ((120, 147), (253, 271)):
+            art.arrow([(left, 58.5), (right, 58.5)], BLUE, .97, head=4)
+        art.arrow([(410, 58.5), (388, 58.5)], TEAL, .94, "3.2 2", head=3.95)
+
+        art.arrow([(329.5, 75.5), (329.5, 88), (3, 88), (3, 128), (8, 128)],
+                  BLUE, 1.0, head=3.7)
+        centered(art, 183, 85.1, "Dispatch selected binding", 8.15, BLUE, True)
 
     with art.group("native-admission"):
-        heading(art, 12, 99, "b", "Native OpenNHP execution", color=SLATE)
-        art.text(405, 108.5, "Group admission and dependent read", 7.7, AXIS, anchor="end")
-        for x, width, title, note, icon in [
-            (12, 88, "Evidence API", "Protected service", "service"),
-            (145, 86, "NHP-AC", "Member rules", "firewall"),
-            (278, 86, "NHP-Server", "Group policy", "server"),
-            (409, 87, "NHP-Agent", "Admission client", "client"),
-        ]:
-            node(art, x, 114, width, 30.5, title, note, icon)
-        for left, right, request, reply in [(231, 278, "AOP", "ART"), (364, 409, "KNK", "ACK")]:
-            art.arrow([(right, 124.8), (left, 124.8)], INK, 1.0, head=3.8)
-            art.arrow([(left, 138.6), (right, 138.6)], SLATE, .84, head=3.65)
-            art.text((left + right) / 2, 120.7, request, 8.0, INK, True, "middle")
-            art.text((left + right) / 2, 134.6, reply, 8.0, AXIS, anchor="middle")
-        art.arrow([(145, 130), (100, 130)], INK, .98, head=3.8)
-        art.text(122.5, 126.2, "Gates", 7.9, INK, anchor="middle")
-        art.arrow([(454, 144.5), (454, 157), (57, 157), (57, 144.5)],
-                  VIOLET, .98, "4 2.6", head=3.75)
-        art.text(253, 153.1, "Dependent HTTP read after admission", 8.05,
-                 VIOLET, anchor="middle")
+        heading(art, 8, 101.4, "b", "Native OpenNHP execution")
+        art.line(8, 106.5, 499, 106.5, RULE, .7)
+        for x, width, title, field in (
+            (8, 82, "NHP-Agent", "Admission client"),
+            (152, 75, "NHP-Server", "Group policy"),
+            (289, 75, "NHP-AC", "Member rules"),
+            (417, 82, "Evidence API", "Protected service"),
+        ):
+            record(art, x, 112, width, 27, title, ((field, False),))
+
+        for left, right, request, reply in ((90, 152, "KNK", "ACK"), (227, 289, "AOP", "ART")):
+            art.arrow([(left, 121.5), (right, 121.5)], INK, .97, head=4)
+            art.arrow([(right, 135.5), (left, 135.5)], SLATE, .84, head=3.75)
+            centered(art, (left + right) / 2, 118.65, request, 8.35, INK, True, mono=True)
+            centered(art, (left + right) / 2, 132.65, reply, 8.35, SLATE, True, mono=True)
+        art.arrow([(364, 127), (417, 127)], INK, .92, head=3.8)
+        centered(art, 390.5, 123.25, "Gates", 8.1, INK)
+
+        art.arrow([(49, 139), (49, 156), (458, 156), (458, 139)],
+                  PLUM, .94, "4 2.6", head=3.9)
+        centered(art, 253.5, 152.2, "Dependent HTTP read after admission", 8.3, PLUM, True)
 
     with art.group("cancellation-and-retirement"):
-        art.icon("retire", 12, 169.4, CLAY, size=10)
-        art.text(26, 178, "Trusted cancellation", 8.65, INK, True)
-        art.arrow([(111, 175), (131, 175)], CLAY, .93, head=3.75)
-        art.text(139, 178, "Invalidate dispatch", 8.2, INK)
-        art.arrow([(217, 175), (242, 175)], CLAY, .93, head=3.75)
-        art.text(251, 178, "Request retirement of bound context", 8.35, INK)
+        record(art, 8, 162, 220, 25, "Commit application cancellation",
+               (("Invalidate dispatch for the canceled generation", False),), fill=LIGHT)
+        art.arrow([(228, 174.5), (280, 174.5)], COPPER, .97, head=4)
+        record(art, 280, 162, 219, 25, "Request retirement of the bound context",
+               (("OpenNHP group exit (EXT)", False),), fill=SAND, accent=COPPER)
 
     with art.group("independent-audit"):
-        heading(art, 12, 191, "c", "Independent paired audit", color=TEAL)
-        art.text(495, 200.9, "Audit evidence only", 8.05, TEAL, True, "end")
-        for x, label, icon in [
-            (12, "Execution and omission", "windows"),
-            (172, "Matched fresh connections", "probe"),
-            (347, "Added access / retirement", "measure"),
-        ]:
-            art.rect(x-1.7, 204.8, 126, 14.7, WHITE, RULE, .55, radius=3)
-            art.icon(icon, x+2, 207.0, TEAL, size=9.5)
-            art.text(x+15.2, 215.35, label, 8.18, INK)
-        for left, right in [(137, 169), (297, 344)]:
-            art.arrow([(left, 212.8), (right, 212.8)], TEAL, .95, "3.4 2", head=3.55)
+        art.line(8, 192, 499, 192, RULE, .7)
+        heading(art, 8, 203.2, "c", "Independent paired audit")
+        for x, width, title, fill in (
+            (8, 125, "Execution and omission", WHITE),
+            (158, 152, "Matched fresh connections", WHITE),
+            (335, 164, "Added access and retirement evidence", MINT),
+        ):
+            art.rect(x, 207.7, width, 13.6, fill, RULE, .65, radius=1.5)
+            centered(art, x + width / 2, 217.25, title, 8.55, INK)
+        for left, right in ((133, 158), (310, 335)):
+            art.arrow([(left, 214.5), (right, 214.5)], TEAL, .93, "3.2 2", head=3.9)
     return art
 
 

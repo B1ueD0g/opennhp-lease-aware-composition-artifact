@@ -1,13 +1,13 @@
 # Figures 1 and 2
 
-Figure 1 combines a task-equivalence sketch, a matched-probe table, and a slope chart. The report and detail routes deliver the same verified total. The paired table retains the same prior lease and intake. Its omission row excludes the tested admission and dependent read. The measured route comparison in panel (c) uses 44 matched positions per route and condition. P06 yields 3 and 9 added positions for report and detail, respectively. P04 yields 9 and 3. The plotted counts come from the frozen data in `figure1-native-counts.json`.
+Figure 1 shows two equivalent cohort-B bindings, a matched-probe ledger, and two groups of directly labeled count bars. The report returns 7 and the detail returns 3 + 4. The two routes return the same verified total. The ledger holds the prior lease and intake fixed. Its omission row excludes the tested admission and dependent read. A newly reachable position has a successful fresh connection in execution and an enforcement-corroborated denial in omission. The route comparison uses 44 matched positions per route and condition. P06 yields 3 and 9 added positions for report and detail, respectively. P04 yields 9 and 3. The empirical count bars use execution success against omission timeout. They read the frozen inputs in `figure1-native-counts.json`.
 
-Figure 2 separates receipt-gated routing, native execution, cancellation, and independent audit. Solid arrows show decision, enforcement, or lifecycle steps. Teal dashed arrows show trusted receipt and grant evidence or links in the independent audit. A separate violet dashed path shows the dependent HTTP read. Dashed connectors end in a short solid tangent to keep the arrowhead visually attached. Offset backing layers distinguish receipt, binding, and lease-state objects. The protocol runs from client to server to access controller, with ART and ACK returning in the opposite direction. The audit has no control path into routing or enforcement.
+Figure 2 shows the typed capability entering a trusted dispatch boundary. The authorization gate consumes the contract and verified receipt. The deterministic planner selects an approved group and computes its exposure cost bounds using trusted lease state. The native admission lane shows KNK and AOP outbound and ART and ACK returning. A separate dashed plum connector shows the dependent HTTP read. The cancellation record invalidates application dispatch before a separate backend retirement request. The independent audit lane shows matched fresh connections and their evidence outputs. Its arrows stay within the audit lane.
 
-Both figures use the original media boxes of 507.6 × 183 pt and 507.6 × 224 pt and contain editable vector objects. Dependencies are Python, CairoSVG, Pillow, Fontconfig with Arial or a metrically compatible font, and qpdf.
+Both figures use the original PDF media boxes of 507.6 × 183 pt and 507.6 × 224 pt. They use editable text, orthogonal connectors and flat fills. Arial and Courier New are used with Liberation Sans and Liberation Mono as compatible alternatives. Dependencies are Python, CairoSVG, Pillow, Fontconfig and qpdf.
 
 ```sh
-codex-py -B redraw.py --out rendered
+python3 -B redraw.py --out rendered
 ```
 
-The generator checks text bounds and overlaps, emits PDF, SVG, and PNG, and writes `hero-layout-checks.json`. The return symbols and line styles remain distinguishable in a grayscale print render.
+The generator checks text bounds and collisions. It exports SVG and PDF plus PNG previews and a `hero-layout-checks.json` report. Shape, labels and line style carry distinctions in grayscale.

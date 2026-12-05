@@ -1,462 +1,488 @@
 """Render IEEE TSC Supplementary Figs. S1–S4 from archived numeric inputs."""
+
 import argparse
 import json
 from math import ceil
 from pathlib import Path
 from statistics import mean, median
-from collections import Counter
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
-from matplotlib.patches import Rectangle, Patch
-from matplotlib.ticker import PercentFormatter
 from matplotlib.colors import to_rgb
+from matplotlib.lines import Line2D
+from matplotlib.patches import Rectangle
 from matplotlib.text import Text
+from matplotlib.ticker import PercentFormatter
 
-INK, SLATE = "#172635", "#68778B"
-BLUE, TEAL, AMBER, CORAL, VIOLET = "#25466A", "#28796E", "#A27A37", "#B75D3F", "#766593"
-GRID, BOUND, WHITE, WASH = "#DDE5ED", "#8A99A8", "#FFFFFF", "#F2F6F9"
-BLUE_WASH, TEAL_WASH, CORAL_WASH = "#EDF2F5", "#EDF4F1", "#F8EFEB"
+INK, NEUTRAL, RULE, LIGHT = "#182535", "#586674", "#CBD4DC", "#F3F6F8"
+BLUE, TEAL, COPPER = "#235A73", "#17665E", "#A64B34"
+WHITE = "#FFFFFF"
 WIDTH = 7.05
-HEIGHTS = {"load-retest": 2.32, "retirement": 2.58, "budget-sweep": 2.47, "composition-replay": 2.79}
-SMALL_LABEL = 8.2
+HEIGHTS = {
+    "load-retest": 2.32,
+    "retirement": 2.58,
+    "budget-sweep": 2.47,
+    "composition-replay": 2.79,
+}
+SMALL = 8.0
 RC = {
-    "font.family": "sans-serif", "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"],
-    "font.size": 7.45, "text.color": INK,
-    "axes.labelcolor": INK, "axes.edgecolor": BOUND, "axes.linewidth": .65,
-    "axes.axisbelow": True, "axes.unicode_minus": True, "figure.facecolor": "white",
-    "pdf.fonttype": 42, "svg.fonttype": "none", "svg.hashsalt": "tsc-scientific-s1-s4",
-    "hatch.linewidth": .48, "legend.labelcolor": INK,
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"],
+    "font.size": SMALL,
+    "text.color": INK,
+    "axes.labelcolor": INK,
+    "axes.edgecolor": NEUTRAL,
+    "axes.linewidth": .62,
+    "axes.axisbelow": True,
+    "figure.facecolor": WHITE,
+    "pdf.fonttype": 42,
+    "svg.fonttype": "none",
+    "svg.hashsalt": "tsc-scientific-s1-s4",
+    "hatch.linewidth": .53,
+    "legend.labelcolor": INK,
 }
 
 
-def mix(color, level):
-    return tuple(v * level + (1-level) for v in to_rgb(color))
+def tint(color, strength):
+    return tuple(channel * strength + 1 - strength for channel in to_rgb(color))
 
 
-def text(fig, x, y, label, *, color=INK, size=7, bold=False, ha="left"):
+def text(fig, x, y, label, *, color=INK, size=SMALL, bold=False, ha="left"):
     return fig.text(x, y, label, va="center", ha=ha, fontsize=size, color=color,
                     weight="bold" if bold else "normal")
 
 
-def figline(fig, xs, ys, color=BOUND, lw=.68, ls="-"):
-    fig.add_artist(Line2D(xs, ys, transform=fig.transFigure, color=color, lw=lw, ls=ls))
+def rule(fig, x0, x1, y, *, color=RULE):
+    fig.add_artist(Line2D([x0, x1], [y, y], transform=fig.transFigure,
+                          color=color, lw=.60))
 
 
-def panel(fig, x, end, letter, title, summary, step, *, color=BLUE, head=.948, bottom=.045, summary_size=7.85):
-    text(fig, x+.007, head-.034, letter, color=BLUE, size=10.1, bold=True)
-    text(fig, x+.030, head-.034, title, size=9.65, bold=True)
-    text(fig, x+.007, head-.098, summary, size=summary_size, color=SLATE)
-    figline(fig,(x+.007,end-.006),(head-.134,head-.134),GRID,.62)
+def panel(fig, x, letter, title, subtitle=None, *, y=.939):
+    text(fig, x, y, letter, size=10.8, bold=True)
+    text(fig, x+.024, y, title, size=9.8, bold=True)
+    if subtitle:
+        text(fig, x+.024, y-.067, subtitle, color=NEUTRAL)
 
 
-def footer(fig, x, end, y, label, *, color=BLUE, step=11, size=7.0):
-    text(fig, x+.008, y, label, color=color, size=size, bold=True)
-
-
-def axes(fig, bounds, step, *, grid="y", left=True, bottom=True, label_size=None):
-    a = fig.add_axes(bounds, facecolor="none")
-    for name, spine in a.spines.items():
+def axes(fig, bounds, *, grid=None, left=True, bottom=True):
+    ax = fig.add_axes(bounds, facecolor="none")
+    for name, spine in ax.spines.items():
         spine.set_visible((name == "left" and left) or (name == "bottom" and bottom))
-    a.tick_params(labelsize=label_size or 7.35, labelcolor=INK, color=SLATE, length=2.1, pad=2.5)
-    if label_size is not None:
-        a.xaxis.label.set_fontsize(label_size)
-        a.yaxis.label.set_fontsize(label_size)
-    if step >= 6 and grid:
-        a.grid(axis=grid, color=GRID, lw=.52)
-    return a
+    ax.tick_params(labelsize=SMALL, labelcolor=INK, color=NEUTRAL, length=2.25, pad=2.7)
+    if grid:
+        ax.grid(axis=grid, color=RULE, lw=.45)
+    return ax
 
 
-def legend_line(colors, titles, *, hatches=None):
-    if hatches is None:
-        hatches = ("",) * len(titles)
-    return [Patch(facecolor=c, edgecolor=c if not pattern else INK, hatch=pattern,
-                  linewidth=.5, label=t) for c,t,pattern in zip(colors,titles,hatches)]
+def keyline(fig, x, y, *, color, linestyle="-", marker=None, filled=True):
+    fig.add_artist(Line2D([x, x+.025], [y, y], transform=fig.transFigure, color=color,
+                          lw=1.32, ls=linestyle))
+    if marker:
+        fig.add_artist(Line2D([x+.0125], [y], transform=fig.transFigure, color=color,
+                              marker=marker, ms=4.25, mew=.85, mfc=color if filled else WHITE))
 
 
-def report_checks(data):
-    r = data["load-retest"]
-    assert sum(r["historical_counts"]) == 900
-    assert [sum(values) for values in r["retest_counts"]] == [48,192,192]
-    assert sum(row[2] for row in r["cells"]) == r["retest_counts"][1][0]
-    rr = data["retirement"]
-    assert [len(rr[v]["rows"]) for v in ("opennhp","nftables")] == [5,5]
-    assert all(lo < hi for _,lo,hi in rr["opennhp"]["rows"])
-    assert all(lo is None for _,lo,_ in rr["nftables"]["rows"])
-    br = data["budget-sweep"]
-    assert all(row["attempts"] == 384 for budget in br["by_budget_ms"].values() for row in budget.values())
-    assert all(sum(r["highs"]["all_return_lower_equal_higher"]) == 384 for r in br["paired_return_costs"].values())
-    assert all(r["highs"]["both_within_lower_equal_higher"][::2] == [0,0] for r in br["paired_return_costs"].values())
-    cr = data["composition-replay"]
-    assert all(sum(n for _,n in f)==1152 for f in cr["exposure_frequency"].values())
-    p = dict(cr["paired_frequency"])
-    assert sum(p.values()) == 1112 and p[0] == 1003
-    assert [sum(n for v,n in p.items() if v<0),p[0],sum(n for v,n in p.items() if v>0)] == cr["lower_tie_higher"]
+def swatch(fig, x, y, style):
+    fig.add_artist(Rectangle((x, y-.018), .020, .036, transform=fig.transFigure,
+                             lw=.62, **style))
 
 
-def draw_calibration(fig, report, step):
-    panel(fig,.012,.305,"a","Historical outcomes","900 requests",step,color=TEAL,summary_size=SMALL_LABEL)
-    panel(fig,.313,.660,"b","Credential retest","432 requests across 3 arms",step,color=BLUE,summary_size=SMALL_LABEL)
-    panel(fig,.668,.988,"c","Shared-credential retest","ACK + read, out of 16 per cell",step,color=BLUE,summary_size=SMALL_LABEL)
-
-    outcome = (("ACK + read",TEAL,"o"),("Initial reject",CORAL,"s"),("Later reject",AMBER,"^"))
-    a=axes(fig,[.063,.315,.224,.443],step,grid="y",left=True,label_size=SMALL_LABEL)
-    a.set(xlim=(-.55,2.55),ylim=(0,800),xticks=range(3),yticks=(0,200,400,600,800),
-          xticklabels=("ACK + read","Initial\nreject","Later\nreject"))
-    a.tick_params(axis="x",length=0,pad=3.3)
-    a.set_ylabel("Requests",labelpad=2.6)
-    n=sum(report["historical_counts"])
-    for i,(v,(_,color,_)) in enumerate(zip(report["historical_counts"],outcome,strict=True)):
-        pattern=("", "///", "...")[i]
-        a.bar(i,v,width=.57,color=color if i==0 else mix(color,.23),edgecolor=color,hatch=pattern,lw=.78,zorder=2)
-        a.text(i,v+32,str(v),va="bottom",ha="center",color=INK,fontsize=8.9,weight="bold")
-    footer(fig,.012,.305,.111,f"{n-report['historical_counts'][0]}/900 rejected on timestamps",
-           color=CORAL,step=step,size=SMALL_LABEL)
-
-    b = axes(fig,[.334,.277,.300,.493],step,grid="x",left=False,label_size=SMALL_LABEL)
-    b.set(xlim=(0,100),ylim=(2.5,-.66),xticks=(0,50,100),yticks=[])
-    b.set_xlabel("Share of requests (%)",labelpad=2.6)
-    colors = (TEAL,CORAL,AMBER)
-    hues = (TEAL,CORAL_WASH,mix(AMBER,.25))
-    patterns = ("","///","...") if step>=5 else ("","","")
-    b.axhspan(.55,1.37,fc=BLUE_WASH,ec="none",zorder=0)
-    for i,(row,title) in enumerate(zip(report["retest_counts"],("Single source","Four sources · shared","Four sources · distinct"))):
-        n=sum(row)
-        b.text(0,i-.25,title,va="center",fontsize=SMALL_LABEL)
-        b.text(100,i-.25,f"{row[0]}/{n}",ha="right",va="center",fontsize=SMALL_LABEL,color=TEAL,weight="bold")
-        anchor=0
-        for j,val in enumerate(row):
-            if val:
-                span=100*val/n
-                b.barh(i+.086,span,left=anchor,height=.23,color=hues[j],ec=colors[j],hatch=patterns[j],
-                       linewidth=.62,zorder=2)
-                if j and step>=10:
-                    b.text(anchor+span/2,i+.086,str(val),ha="center",va="center",
-                           weight="bold",fontsize=SMALL_LABEL,zorder=4,
-                           bbox=dict(facecolor=WHITE,edgecolor="none",pad=.12))
-                anchor+=span
-    fig.legend(handles=legend_line(hues,[x[0] for x in outcome],hatches=patterns),ncol=3,
-               frameon=False,loc="center",bbox_to_anchor=(.487,.098),
-               handlelength=1.0,handletextpad=.3,columnspacing=.55,fontsize=SMALL_LABEL)
-
-    c = axes(fig,[.746,.277,.216,.498],step,grid=None,left=False,bottom=False,label_size=SMALL_LABEL)
-    c.set(xlim=(0,3),ylim=(4,0),xticks=(.5,1.5,2.5),xticklabels=(1,4,8),
-          yticks=(.5,1.5,2.5,3.5),yticklabels=(1,2,3,4))
-    c.tick_params(length=0,pad=3)
-    c.set(xlabel="Resource-group members",ylabel="Matched block")
-    c.xaxis.labelpad=1.8
-    c.yaxis.labelpad=3
-    for i,j,value in report["cells"]:
-        col=(1,4,8).index(j)
-        shade=.05+.37*value/16
-        c.add_patch(Rectangle((col+.035,i-.965),.93,.929,fc=mix(BLUE,shade),ec=WHITE,lw=.45))
-        for position in range(16):
-            c.plot(col+.111+position*.052,i-.209,marker="o",ms=1.74,ls="none",
-                   mfc=BLUE if position<value else WHITE,mec=BLUE,mew=.38,solid_capstyle="round")
-        c.text(col+.5,i-.55,f"{value}/16",ha="center",va="center",weight="bold",fontsize=SMALL_LABEL,color=INK)
-    footer(fig,.674,.972,.108,"Distinct credentials · 16/16 per cell",color=TEAL,step=step,size=SMALL_LABEL)
-
-
-def draw_withdrawal(fig, dataset, step):
-    columns=(
-        ("opennhp","OpenNHP exit","Five interval-censored runs · seconds",BLUE,(5.90,6.18),
-         (5.90,5.95,6.00,6.05,6.10,6.15),"s"),
-        ("nftables","nftables cancellation","Five left-censored runs · milliseconds",TEAL,(0,153),
-         (0,30,60,90,120,150),"ms"),
-    )
-    for i,(backend,title,description,color,limits,ticks,unit) in enumerate(columns):
-        x=.012+i*.490
-        end=x+.478
-        axleft=x+.090
-        width=.354
-        rows=dataset[backend]["rows"]
-        panel(fig,x,end,"ab"[i],title,description,step,color=color,head=.951,bottom=.105)
-        run=axes(fig,[axleft,.535,width,.279],step,grid="x",left=False,bottom=False)
-        run.set(xlim=limits,ylim=(5.5,.5),xticks=ticks,yticks=(1,2,3,4,5))
-        run.tick_params(axis="x",labelbottom=False,bottom=False)
-        run.tick_params(axis="y",length=0,pad=6)
-        run.set_ylabel("Paired run",labelpad=5.4)
-        for row,lo,hi in rows:
-            if step>=9 and row%2==1:
-                run.axhspan(row-.424,row+.424,fc=mix(color,.048),ec="none",zorder=0)
-            origin=limits[0] if lo is None else lo
-            if lo is not None:
-                run.add_patch(Rectangle((lo,row-.25),hi-lo,.50,fc=mix(color,.16),ec="none",zorder=2))
-            run.hlines(row,origin,hi,color=color,lw=1.43,ls="-" if lo is not None else (0,(3,2)),zorder=3)
-            run.plot(origin,row,marker="o" if lo is not None else "<",mec=color,mew=1.12,
-                     color=color,mfc=WHITE,ms=5.1,ls="none",clip_on=False,zorder=4)
-            run.plot(hi,row,marker="|",mew=1.6,ms=7,color=color,ls="none",zorder=4)
-            if step>=7:
-                label=f"{hi:.3f}" if unit=="s" else f"{hi:.1f}"
-                run.text(hi+(limits[1]-limits[0])*.032,row,label,va="center",color=INK,
-                         fontsize=7.55,weight="bold",clip_on=False)
-        if step>=8:
-            figline(fig,[x+.019,end-.018],[.498]*2,GRID,.76)
-        text(fig,x+.019,.460,"cd"[i],color=BLUE,bold=True,size=10.1)
-        text(fig,x+.042,.460,"Empirical CDF bounds",color=INK,bold=True,size=9.65)
-        c=axes(fig,[axleft,.227,width,.177],step,grid="both")
-        c.set(xlim=limits,ylim=(-.045,1.06),yticks=(0,.5,1),xticks=ticks)
-        c.set_xticklabels([f"{t:.2f}" if unit=="s" else str(t) for t in ticks])
-        c.yaxis.set_major_formatter(PercentFormatter(1,0))
-        c.set(xlabel=f"Time since submission ({unit})",ylabel="Pairs")
-        c.xaxis.labelpad=2.4
-        c.yaxis.labelpad=2
-        knots=sorted({*limits,*[a for _,lo,hi in rows for a in (lo,hi) if a is not None]})
-        lower=[sum(hi<=t for _,lo,hi in rows)/len(rows) for t in knots]
-        upper=[sum(lo is None or lo<=t for _,lo,hi in rows)/len(rows) for t in knots]
-        assert all(l<=u for l,u in zip(lower,upper))
-        if step>=5:
-            c.fill_between(knots,lower,upper,step="post",facecolor=BLUE_WASH if i==0 else TEAL_WASH,edgecolor="none",zorder=1)
-        selected=sorted(hi for _,_,hi in rows)
-        c.scatter(selected,[(q+1)/len(rows) for q in range(len(rows))],marker="|",color=color,
-                  s=22,linewidths=.86,zorder=6)
-        c.step(knots,lower,where="post",color=color,lw=1.55,zorder=4)
-        c.step(knots,upper,where="post",color=color,lw=1.26,ls=(0,(3.5,2.3)),zorder=5)
-        if step>=10:
-            c.tick_params(axis="x", pad=3.0 if step>=11 else 4.2)
-            c.yaxis.set_label_coords(-.147,.50)
-    handles=(
-        Line2D([],[],label="Last success",marker="o",mfc=WHITE,mec=INK,ls="none",ms=4.7),
-        Line2D([],[],label="First confirmed denial",marker="|",color=INK,ls="none",mew=1.35,ms=6.8),
-        Line2D([],[],label="Left-censored",marker="<",mfc=WHITE,mec=INK,ls="none",ms=4.7),
-        Line2D([],[],label="Lower CDF",color=INK,lw=1.3),
-        Line2D([],[],label="Upper CDF",color=INK,ls=(0,(3,2)),lw=1.3),
-    )
-    fig.legend(handles=handles,ncol=5,loc="center",bbox_to_anchor=(.5,.056),frameon=False,
-               fontsize=7.25,handlelength=1.32,handletextpad=.46,columnspacing=1.60)
-
-
-BUDGETS = (10,50,100,200)
-METHODS = (
-    ("common_suffix","Common-suffix",BLUE,"o","-"),
-    ("separable","Separable",SLATE,"s",(0,(5,2.6))),
-    ("highs","HiGHS",AMBER,"^",(0,(1.25,1.75))),
+OUTCOMES = (
+    ("ACK + read", {"fc": TEAL, "ec": TEAL}),
+    ("Initial rejection", {"fc": tint(COPPER, .48), "ec": COPPER}),
+    ("Later rejection", {"fc": WHITE, "ec": COPPER, "hatch": "////"}),
 )
 
 
-def draw_budgets(fig, summary, step):
-    panel(fig,.012,.309,"a","Timely exact returns","384 attempts per arm and budget",step,color=BLUE,bottom=.128)
-    panel(fig,.317,.606,"b","Tail versus cutoff","Empirical p95 minus budget",step,color=BLUE,bottom=.128)
-    panel(fig,.614,.988,"c","Paired returned costs","384 matched pairs, including late returns",step,color=TEAL)
-    a=axes(fig,[.081,.260,.201,.545],step)
-    b=axes(fig,[.387,.260,.193,.539],step)
-    for ax,ticks,label,ymax in (
-        (a,(0,25,50,75,100),"On-time exact returns",115),
-        (b,(0,1,10,50),"p95 minus budget (ms)",85),
-    ):
-        ax.set(xlim=(0,211),ylim=(-4 if ax is a else 0,ymax),xticks=BUDGETS,yticks=ticks,xlabel="Wall budget (ms)",ylabel=label)
-        ax.xaxis.labelpad=2.2
-        ax.yaxis.labelpad=2.5
-    b.set_yscale("symlog",linthresh=1)
-    b.set_yticks((0,1,10,50),("0","1","10","50"))
-    b.minorticks_off()
-    b.tick_params(axis="y",pad=3.25)
-    b.axhline(0,color=SLATE,lw=.95,ls=(0,(2.5,2.3)),zorder=2)
-    b.axhspan(0,1,color=BLUE_WASH,lw=0,zorder=0)
-    for key,label,color,marker,dash in METHODS:
-        vals=[summary["by_budget_ms"][str(budget)][key] for budget in BUDGETS]
-        kw=dict(label=label,color=color,marker=marker,ls=dash,mew=.95,
-                ms=4.0 if key=="common_suffix" else 4.5,mfc=color if key=="common_suffix" else WHITE,mec=color,
-                zorder=5 if key=="common_suffix" else 3,
-                lw=1.85 if key=="common_suffix" else 1.5)
-        a.plot(BUDGETS,[v["exact_within"] for v in vals],**kw)
-        b.plot(BUDGETS,[v["p95_wall_ms"]-t for t,v in zip(BUDGETS,vals,strict=True)],**kw)
-        if step>=7:
-            first=vals[0]["exact_within"]
-            yoff={"common_suffix":2,"separable":1,"highs":-2}[key]
-            a.annotate(str(first),(10,first),xytext=(7 if key!="highs" else 14,yoff),textcoords="offset points",
-                       color=color,fontsize=6.65,weight="bold")
-    handles,labels=a.get_legend_handles_labels()
-    fig.legend(handles,labels,ncol=3,loc="center",bbox_to_anchor=(.306,.077 if step>=11 else .096),
-               frameon=False,fontsize=7.25,handlelength=1.6,handletextpad=.48,columnspacing=1.28)
+def stroke_bar(ax, y, counts, styles, *, height, normalizer=1):
+    left = 0
+    for count, style in zip(counts, styles, strict=True):
+        if count:
+            width = count / normalizer
+            ax.barh(y, width, left=left, height=height, lw=.57, **style)
+            left += width
 
-    c=axes(fig,[.667,.276,.212,.436],step,grid="x",left=False)
-    c.set(xlim=(0,384),ylim=(3.51,-.59),xticks=(0,192,384),yticks=range(4),
-          yticklabels=BUDGETS)
-    c.tick_params(axis="y",length=0,pad=6)
-    c.set_xlabel("Pairs (all returns)",labelpad=2.8)
-    hatches=("","","//") if step>=5 else ("","","")
-    hues=(BLUE,BLUE_WASH,mix(AMBER,.25))
-    for i,budget in enumerate(BUDGETS):
-        values=summary["paired_return_costs"][str(budget)]["highs"]
-        if step>=9:
-            y=fig.transFigure.inverted().transform(c.transData.transform((0,i)))[1]
-            figline(fig,[.656,.968],[y-.041]*2,GRID,.48)
-        anchor=0
-        for j,count in enumerate(values["all_return_lower_equal_higher"]):
-            c.barh(i,count,left=anchor,height=.28,fc=hues[j],ec=(hues[j] if j!=2 else AMBER),
-                   lw=.62,hatch=hatches[j],zorder=2)
-            if count>=85:
-                c.text(anchor+count/2,i,str(count),ha="center",va="center",weight="bold",fontsize=7.25,zorder=4,
-                       bbox=dict(fc=hues[j],ec="none",pad=.12))
-            anchor+=count
-        if step>=7:
-            low,tie,high=values["all_return_lower_equal_higher"]
-            c.text(0,i-.25,str(low),ha="left",va="center",color=BLUE,weight="bold",fontsize=6.55)
-            if high<85:
-                c.text(384,i-.25,str(high),ha="right",va="center",color=AMBER,weight="bold",fontsize=6.55)
-        y=fig.transFigure.inverted().transform(c.transData.transform((0,i)))[1]
-        text(fig,.942,y,str(values["both_within_lower_equal_higher"][1]),ha="center",
-             color=TEAL,bold=True,size=8.0)
-    text(fig,.638,.764,"ms",ha="center",size=6.65,color=SLATE)
-    if step>=8:
-        text(fig,.942,.759,"Both timely",ha="center",size=7.45,bold=True)
-    if step>=10:
-        figline(fig,[.890,.890],[.276,.743],BOUND,.75)
-    fig.legend(handles=legend_line(hues,("Suffix lower","Equal","HiGHS lower"),hatches=hatches),
-               loc="center",bbox_to_anchor=(.802,.103),frameon=False,ncol=3,
-               fontsize=7.15,handlelength=1.18,columnspacing=.80,handletextpad=.36)
+
+def draw_calibration(fig, report):
+    styles = [style for _, style in OUTCOMES]
+    panel(fig, .014, "a", "Historical trace", "900 requests across 90 windows")
+    panel(fig, .289, "b", "Credential retest", "432 requests across 36 windows")
+    panel(fig, .655, "c", "Matched four-source retest", "ACK + read per block and group size")
+
+    history = axes(fig, [.037, .663, .221, .081], left=False, bottom=False)
+    history.set(xlim=(0, 1), ylim=(-.5, .5))
+    history.set_axis_off()
+    n_historical = sum(report["historical_counts"])
+    stroke_bar(history, 0, report["historical_counts"], styles, height=.85,
+               normalizer=n_historical)
+    for i, ((label, style), count) in enumerate(zip(OUTCOMES, report["historical_counts"], strict=True)):
+        y = .569 - .110 * i
+        swatch(fig, .037, y, style)
+        text(fig, .066, y, label)
+        text(fig, .258, y, f"{count}", bold=True, ha="right")
+    rule(fig, .037, .259, .281)
+    text(fig, .037, .209, f"{sum(report['historical_counts'][1:])}/900 rejected on timestamps",
+         color=COPPER)
+
+    retest = axes(fig, [.312, .248, .306, .501], grid="x", left=False)
+    retest.set(xlim=(0, 1), ylim=(2.50, -.52), xticks=(0, .5, 1), yticks=[])
+    retest.xaxis.set_major_formatter(PercentFormatter(1, 0))
+    retest.set_xlabel("Share of requests", labelpad=3.2)
+    for row, (label, counts) in enumerate(zip(
+        ("1 source", "4 sources · shared credential", "4 sources · distinct credentials"),
+        report["retest_counts"], strict=True,
+    )):
+        row_total = sum(counts)
+        retest.text(0, row-.29, label, va="center", fontsize=SMALL)
+        retest.text(1, row-.29, f"{counts[0]}/{row_total}", va="center", ha="right",
+                    color=TEAL, weight="bold")
+        stroke_bar(retest, row+.09, counts, styles, height=.28, normalizer=row_total)
+        if counts[1]:
+            retest.text(counts[0]/row_total-.019, row+.09, str(counts[0]), va="center",
+                        ha="right", color=WHITE, weight="bold")
+            for offset, count in zip((counts[0], sum(counts[:2])), counts[1:], strict=True):
+                retest.text((offset+count/2)/row_total, row+.09, str(count),
+                            va="center", ha="center", weight="bold",
+                            bbox={"facecolor": WHITE, "edgecolor": "none", "pad": .42})
+    shared_rejections = sum(report["retest_counts"][1][1:])
+    text(fig, .312, .078, f"{shared_rejections} shared-credential timestamp rejections", color=COPPER)
+
+    matrix = axes(fig, [.755, .280, .205, .440], left=False, bottom=False)
+    matrix.set(xlim=(0, 3), ylim=(4, 0), xticks=(.5, 1.5, 2.5), yticks=(.5, 1.5, 2.5, 3.5),
+               xticklabels=("1", "4", "8"), yticklabels=("1", "2", "3", "4"))
+    matrix.tick_params(axis="x", labeltop=True, labelbottom=False, top=False, bottom=False)
+    matrix.tick_params(axis="both", length=0, pad=4)
+    matrix.set_ylabel("Matched block", labelpad=6.2)
+    text(fig, .857, .805, "Resource-group members", ha="center")
+    for row, group_size, completed in report["cells"]:
+        column = (1, 4, 8).index(group_size)
+        matrix.add_patch(Rectangle((column+.035, row-.970), .93, .94,
+                                   facecolor=LIGHT, edgecolor=RULE, lw=.56))
+        matrix.hlines(row-.23, column+.12, column+.88, color=RULE, lw=1.6)
+        matrix.hlines(row-.23, column+.12, column+.12+.76*completed/16,
+                      color=BLUE, lw=1.6)
+        matrix.text(column+.5, row-.58, f"{completed}/16", ha="center", va="center",
+                    weight="bold")
+    text(fig, .678, .207, "Shared credentials shown", color=BLUE, bold=True)
+    text(fig, .678, .144, "Distinct credentials reached 16/16 per cell", color=TEAL)
+
+
+def draw_withdrawal(fig, dataset):
+    shelves = (
+        ("opennhp", "OpenNHP", "Interval-censored", BLUE, (5.90, 6.155),
+         (5.90, 5.95, 6.00, 6.05, 6.10, 6.15), "s", .941, .671),
+        ("nftables", "nftables", "Left-censored", TEAL, (0, 151),
+         (0, 30, 60, 90, 120, 150), "ms", .507, .216),
+    )
+    for i, (backend, title, censoring, color, limits, ticks, unit, header_y, bottom) in enumerate(shelves):
+        rows = dataset[backend]["rows"]
+        panel(fig, .018, "ac"[i], f"{title} probes", y=header_y)
+        panel(fig, .528, "bd"[i], f"{title} empirical CDF bounds", y=header_y)
+        text(fig, .462, header_y, f"{len(rows)} {censoring.lower()} pairs", color=NEUTRAL, ha="right")
+        run = axes(fig, [.103, bottom, .358, .223], grid="x", left=False)
+        run.set(xlim=limits, ylim=(5.5, .5), xticks=ticks, yticks=(1, 2, 3, 4, 5),
+                ylabel="Matched pair")
+        run.tick_params(axis="y", length=0, pad=5)
+        run.yaxis.labelpad = 3.8
+        for row, lo, hi in rows:
+            if lo is None:
+                run.annotate("", xy=(limits[0], row), xytext=(hi, row),
+                             arrowprops=dict(arrowstyle="->", mutation_scale=8, linewidth=1.17,
+                                             color=color, ls=(0, (3, 2)), shrinkA=0, shrinkB=0),
+                             annotation_clip=False)
+            else:
+                run.hlines(row, lo, hi, color=color, lw=1.35)
+                run.plot(lo, row, marker="o", mfc=WHITE, mec=color, mew=1.02, ms=4.05)
+            run.plot(hi, row, marker="|", color=color, mew=1.38, ms=5.4)
+            label = f"{hi:.3f}" if unit == "s" else f"{hi:.1f}"
+            run.annotate(label, (hi, row), xytext=(5, 0), textcoords="offset points",
+                         va="center", color=INK)
+
+        cdf = axes(fig, [.613, bottom, .350, .223], grid="both")
+        cdf.set(xlim=limits, ylim=(-.035, 1.06), xticks=ticks, yticks=(0, .5, 1),
+                ylabel="Share of pairs")
+        cdf.yaxis.set_major_formatter(PercentFormatter(1, 0))
+        cdf.yaxis.labelpad = 2.8
+        knots = sorted({*limits, *[a for _, lo, hi in rows for a in (lo, hi) if a is not None]})
+        lower = [sum(hi <= t for _, _, hi in rows)/len(rows) for t in knots]
+        upper = [sum(lo is None or lo <= t for _, lo, _ in rows)/len(rows) for t in knots]
+        assert all(lo <= hi for lo, hi in zip(lower, upper, strict=True))
+        cdf.fill_between(knots, lower, upper, step="post", facecolor=tint(color, .125),
+                         edgecolor="none")
+        cdf.step(knots, lower, where="post", color=color, lw=1.34)
+        # The upper line uses right limits. An open endpoint at a last successful
+        # probe constrains the event to occur strictly after that probe.
+        cdf.step(knots, upper, where="post", color=color, lw=1.24, ls=(0, (3.3, 2)))
+        for ax in (run, cdf):
+            ax.set_xticklabels([f"{t:.2f}" if unit == "s" else str(t) for t in ticks])
+            ax.set_xlabel(f"Time since submission ({unit})", labelpad=2.5)
+    rule(fig, .019, .974, .541)
+    handles = (
+        Line2D([], [], label="Last success", marker="o", mfc=WHITE, mec=INK, ls="none", ms=4.4),
+        Line2D([], [], label="First confirmed denial", marker="|", color=INK, ls="none", mew=1.3, ms=6.5),
+        Line2D([], [], label="Left-censored", marker="<", color=INK, ls=(0, (3, 2)), ms=4.1, lw=1.0),
+        Line2D([], [], label="Lower CDF", color=INK, lw=1.35),
+        Line2D([], [], label="Upper CDF", color=INK, ls=(0, (3.3, 2)), lw=1.25),
+    )
+    fig.legend(handles=handles, ncol=5, loc="center", bbox_to_anchor=(.50, .053),
+               frameon=False, fontsize=SMALL, handlelength=1.5, handletextpad=.43,
+               columnspacing=1.3)
+
+
+BUDGETS = (10, 50, 100, 200)
+METHODS = (
+    ("common_suffix", "Suffix", BLUE, "o", "-"),
+    ("separable", "Separable", NEUTRAL, "s", (0, (5, 2.6))),
+    ("highs", "HiGHS", COPPER, "^", (0, (1.25, 1.75))),
+)
+
+
+def draw_budgets(fig, summary):
+    panel(fig, .016, "a", "Timely exact returns", "384 attempts per method and budget")
+    panel(fig, .324, "b", "Tail beyond deadline", "Empirical p95 over all attempts")
+    panel(fig, .603, "c", "Paired returned costs", "Suffix vs HiGHS · 384 pairs per budget")
+
+    count_x = (.102, .183, .266)
+    headings_y = .730
+    row_y = (.635, .524, .413, .302)
+    text(fig, .042, headings_y, "ms", color=NEUTRAL, ha="center")
+    for (_, label, color, _, _), x in zip(METHODS, count_x, strict=True):
+        text(fig, x, headings_y, label, color=color, bold=True, ha="center")
+    rule(fig, .022, .301, .687)
+    for budget, y in zip(BUDGETS, row_y, strict=True):
+        text(fig, .042, y, str(budget), ha="center")
+        for (key, _, color, _, _), x in zip(METHODS, count_x, strict=True):
+            row = summary["by_budget_ms"][str(budget)][key]
+            completed = row["exact_within"]
+            text(fig, x, y, str(completed), bold=True, ha="center")
+            rule(fig, x-.024, x+.024, y-.032)
+            if completed:
+                rule(fig, x-.024, x-.024+.048*completed/row["attempts"], y-.032, color=color)
+    text(fig, .022, .203, "Marks span 0 to 384 attempts.", color=NEUTRAL)
+    text(fig, .022, .143, "128 layouts × 3 repeats per budget", color=NEUTRAL)
+
+    tail = axes(fig, [.390, .285, .181, .466], grid="y")
+    tail.set(xlim=(-.16, 3.16), ylim=(.129, 128), xticks=range(4), xticklabels=BUDGETS,
+             xlabel="Wall budget (ms)", ylabel="p95 return − budget (ms)")
+    tail.set_yscale("log")
+    tail.set_yticks((.2, 1, 10, 100), ("0.2", "1", "10", "100"))
+    tail.minorticks_off()
+    tail.xaxis.labelpad = 2.8
+    tail.yaxis.labelpad = 3.1
+    for key, label, color, marker, dash in METHODS:
+        slack = [summary["by_budget_ms"][str(budget)][key]["p95_wall_ms"] - budget
+                 for budget in BUDGETS]
+        tail.plot(range(4), slack, label=label, color=color, marker=marker, ls=dash,
+                  mfc=color if key == "common_suffix" else WHITE, mew=.89, ms=4.55, lw=1.27)
+    fig.legend(*tail.get_legend_handles_labels(), ncol=3, frameon=False, loc="center",
+               bbox_to_anchor=(.456, .076), fontsize=SMALL, handlelength=1.15,
+               handletextpad=.30, columnspacing=.52)
+
+    cost = axes(fig, [.665, .252, .233, .440], left=False, bottom=False)
+    cost.set(xlim=(0, 384), ylim=(3.52, -.53), yticks=range(4), yticklabels=BUDGETS, xticks=[])
+    cost.tick_params(axis="y", length=0, pad=7)
+    headers = (
+        (.694, "Suffix lower", BLUE),
+        (.766, "Equal", NEUTRAL),
+        (.849, "HiGHS lower", COPPER),
+        (.954, "Both timely\n(all ties)", TEAL),
+    )
+    text(fig, .633, headings_y, "ms", color=NEUTRAL, ha="center")
+    for x, label, color in headers:
+        text(fig, x, headings_y, label, color=color, bold=True, ha="center")
+    rule(fig, .616, .984, .688)
+    fig.add_artist(Line2D([.906, .906], [.252, .785], transform=fig.transFigure, color=RULE, lw=.60))
+    styles = (
+        {"fc": BLUE, "ec": BLUE},
+        {"fc": LIGHT, "ec": RULE},
+        {"fc": tint(COPPER, .22), "ec": COPPER, "hatch": "////"},
+    )
+    for row, budget in enumerate(BUDGETS):
+        values = summary["paired_return_costs"][str(budget)]["highs"]
+        intervals = values["all_return_lower_equal_higher"]
+        # Stack beneath a separate count row so thin segments still have legible counts.
+        stroke_bar(cost, row+.24, intervals, styles, height=.20)
+        y = fig.transFigure.inverted().transform(cost.transData.transform((0, row-.12)))[1]
+        for (x, _, color), count in zip(headers, [*intervals, values["both_within_lower_equal_higher"][1]],
+                                        strict=True):
+            text(fig, x, y, str(count), color=color, bold=True, ha="center")
+    text(fig, .616, .175, "Bars include all returns, including late routes.", color=NEUTRAL)
 
 
 ARMS = (
-    ("local-union","Local greedy",SLATE,"s",(0,(4,2.3))),
-    ("two-call-union","Two-call",AMBER,"o",(0,(1.25,1.65))),
-    ("contingent-union","Contingent",BLUE,"D","-"),
+    ("local-union", "Local greedy", NEUTRAL, "s", (0, (5, 2.3))),
+    ("two-call-union", "Two-call", TEAL, "o", (0, (1.2, 1.65))),
+    ("contingent-union", "Contingent", BLUE, "D", "-"),
 )
 
 
-def draw_composition(fig, data, step):
-    panel(fig,.012,.328,"a","Exposure distribution","1,152 attempts per policy",step,color=BLUE,summary_size=SMALL_LABEL)
-    panel(fig,.336,.653,"b","Paired exposure change","1,112 jointly completed trajectories",step,color=TEAL,summary_size=SMALL_LABEL)
-    panel(fig,.661,.988,"c","Decision search effort","Expanded edges per dispatch decision",step,color=VIOLET,summary_size=SMALL_LABEL)
-    a=axes(fig,[.080,.380,.225,.428],step,label_size=SMALL_LABEL)
-    b=axes(fig,[.405,.380,.225,.327],step,label_size=SMALL_LABEL)
-    c=axes(fig,[.689,.380,.266,.399],step,grid="x",left=False,label_size=SMALL_LABEL)
-    a.set(xlim=(0,50),ylim=(-.015,1.047),yticks=(0,.25,.5,.75,1),xticks=(0,10,20,30,40,50),
-          xlabel="Added endpoint–time cells",ylabel="Share with higher cost")
-    a.yaxis.set_major_formatter(PercentFormatter(1,0))
-    a.xaxis.labelpad=2.5
-    a.yaxis.labelpad=2.4
-    for i,(key,label,color,marker,dash) in enumerate(ARMS):
-        exposure=data["exposure_frequency"][key]
-        total=sum(n for _,n in exposure)
-        values=sorted(Counter(dict(exposure)).elements())
-        xs,ys=[],[]
-        sofar=0
-        for value,n in exposure:
+def values_from_frequency(frequencies):
+    return [value for value, count in sorted(frequencies) for _ in range(count)]
+
+
+def p95(values):
+    return values[ceil(.95 * len(values))-1]
+
+
+def draw_composition(fig, data):
+    panel(fig, .015, "a", "Exposure distribution", "1,152 attempts per policy")
+    panel(fig, .343, "b", "Paired exposure change", "1,112 jointly completed trajectories")
+    panel(fig, .680, "c", "Search work", "Expanded outcome edges per decision")
+
+    exposure = axes(fig, [.088, .432, .225, .369], grid="y")
+    exposure.set(xlim=(0, 50), ylim=(-.02, 1.04), xticks=(0, 10, 20, 30, 40, 50),
+                 yticks=(0, .25, .5, .75, 1), xlabel="Added endpoint–time cells",
+                 ylabel="Share with cost > x")
+    exposure.yaxis.set_major_formatter(PercentFormatter(1, 0))
+    exposure.xaxis.labelpad = 3
+    exposure.yaxis.labelpad = 3.4
+    exposure.axhline(.05, color=NEUTRAL, lw=.65, ls=(0, (2, 2)))
+    for row, (key, label, color, _, dash) in enumerate(ARMS):
+        frequency = sorted(data["exposure_frequency"][key])
+        values = values_from_frequency(frequency)
+        remaining = len(values)
+        xs, ys = [0], [1]
+        for value, count in frequency:
+            remaining -= count
             xs.append(value)
-            sofar+=n
-            ys.append(sofar/total)
-        assert max(xs)<=50
-        a.step([0,*xs,50],[1,*[1-y for y in ys],0],where="post",color=color,ls=dash,
-               lw=1.85 if i==2 else 1.48,zorder=3+i)
-        y=.182-.047*i
-        figline(fig,[.030,.056],[y,y],color,1.51,dash)
-        text(fig,.065,y,label,size=SMALL_LABEL,bold=i==2,color=color)
-        text(fig,.245,y,f"{mean(values):.3f}",ha="right",size=SMALL_LABEL,bold=step>=7)
-        text(fig,.309,y,f"{values[ceil(.95*total)-1]}",ha="right",size=SMALL_LABEL,bold=step>=7)
-    a.axhline(.05,color=SLATE,lw=.72,ls=(0,(2,2)),zorder=1)
-    a.text(3,.081,"5% tail",fontsize=SMALL_LABEL,color=SLATE,va="bottom")
-    if step>=9:
-        figline(fig,[.028,.313],[.207]*2,BOUND,.62)
-    text(fig,.245,.235,"Mean",ha="right",size=SMALL_LABEL,color=SLATE)
-    text(fig,.309,.235,"p95",ha="right",size=SMALL_LABEL,color=SLATE)
+            ys.append(remaining/len(values))
+        exposure.step([*xs, 50], [*ys, 0], where="post", color=color, ls=dash,
+                      lw=1.6 if key == "contingent-union" else 1.36, zorder=3+row)
+        y = .221-.058*row
+        keyline(fig, .032, y, color=color, linestyle=dash)
+        text(fig, .067, y, label)
+        text(fig, .244, y, f"{mean(values):.3f}", ha="right", bold=True)
+        text(fig, .315, y, f"{p95(values)}", ha="right", bold=True)
+    text(fig, .244, .281, "Mean", color=NEUTRAL, ha="right")
+    text(fig, .315, .281, "p95", color=NEUTRAL, ha="right")
+    rule(fig, .032, .316, .253)
+    text(fig, .032, .043, "Includes 40 common noncompletions", color=NEUTRAL)
 
-    b.set(xlim=(-12.8,9.65),ylim=(0,31),xticks=(-12,-8,-4,0,4,8),yticks=(0,10,20,30),
-          xlabel="Contingent − two-call (cells)",ylabel="Trajectories")
-    b.xaxis.labelpad=2.45
-    b.yaxis.labelpad=2.45
-    if step>=5:
-        b.axvspan(-12.8,0,fc=TEAL_WASH,ec="none",zorder=0)
-        b.axvspan(0,9.65,fc=CORAL_WASH,ec="none",zorder=0)
-    b.axvline(0,color=SLATE,lw=.92,ls=(0,(2.8,2.1)),zorder=2)
-    p=dict(data["paired_frequency"])
-    for value,n in sorted(p.items()):
-        if value:
-            color=TEAL if value<0 else CORAL
-            b.bar(value,n,width=.72,fc=color if value<0 else mix(color,.22),ec=color,lw=.66,
-                  hatch="//" if value>0 and step>=5 else None,zorder=4)
-    lower,tied,higher=data["lower_tie_higher"]
-    if step>=7:
-        text(fig,.351,.769,f"Nonzero pairs (n = {lower+higher})",color=SLATE,size=SMALL_LABEL)
-    text(fig,.351,.237,f"{lower} lower",color=TEAL,bold=True,size=SMALL_LABEL)
-    text(fig,.493,.237,f"{tied:,} ties",ha="center",color=INK,bold=True,size=SMALL_LABEL)
-    text(fig,.635,.237,f"{higher} higher",color=CORAL,bold=True,size=SMALL_LABEL,ha="right")
-    if step>=9:
-        anchor=.350
-        for number,face,edge,hatch in ((lower,TEAL,TEAL,None),(tied,BLUE_WASH,SLATE,None),(higher,CORAL_WASH,CORAL,"///")):
-            width=.286*number/sum(p.values())
-            fig.add_artist(Rectangle((anchor,.193),width,.023,transform=fig.transFigure,
-                                     fc=face,ec=edge,hatch=hatch,lw=.5))
-            anchor+=width
-    if step>=10:
-        avg=sum(v*n for v,n in p.items())/sum(p.values())
-        text(fig,.351,.117,f"Paired mean {avg:+.3f} cells · median 0".replace("-","−"),size=SMALL_LABEL,color=SLATE)
+    delta = axes(fig, [.421, .432, .226, .369], grid="y")
+    delta.set(xlim=(-13.1, 10.0), ylim=(0, 2600), xticks=(-12, -8, -4, 0, 4, 8),
+              xlabel="Contingent − two-call (cells)", ylabel="Trajectories")
+    delta.set_yscale("symlog", linthresh=1)
+    delta.set_yticks((0, 1, 10, 100, 1000), ("0", "1", "10", "100", "1,000"))
+    delta.xaxis.labelpad = 3
+    delta.yaxis.labelpad = 3.2
+    delta.axvline(0, color=NEUTRAL, lw=.69, ls=(0, (2, 2)), zorder=2)
+    for value, count in data["paired_frequency"]:
+        color = TEAL if value < 0 else COPPER if value > 0 else NEUTRAL
+        delta.bar(value, count, width=.76, color=color if value <= 0 else tint(color, .20),
+                  edgecolor=color, hatch="////" if value > 0 else None, lw=.67, zorder=3)
+    parts = (
+        (.379, "Lower", TEAL),
+        (.511, "Equal", NEUTRAL),
+        (.644, "Higher", COPPER),
+    )
+    for (x, label, color), count in zip(parts, data["lower_tie_higher"], strict=True):
+        text(fig, x, .276, label, color=color, ha="center")
+        text(fig, x, .216, f"{count:,}", size=9.7, color=color, ha="center", bold=True)
+    rule(fig, .363, .662, .178)
+    frequency = data["paired_frequency"]
+    average = sum(value*count for value, count in frequency) / sum(count for _, count in frequency)
+    text(fig, .363, .116, f"Paired mean {average:+.3f} cells · median 0".replace("-", "−"),
+         color=NEUTRAL)
 
-    c.set_xscale("symlog",linthresh=1,linscale=.68)
-    c.set(xlim=(-.20,1300),ylim=(-.30,2.72),yticks=[],xticks=(0,1,10,100,1000),
-          xticklabels=("0","1","10","100","1,000"),xlabel="Expanded edges per decision")
-    c.xaxis.labelpad=2.5
-    if step>=5:
-        c.axvline(1000,color=SLATE,lw=.85,ls=(0,(2.4,2.4)),zorder=1)
-    means={}
-    for i,(key,label,color,marker,_) in enumerate(ARMS):
-        arr=sorted(Counter(dict(data["expanded_edge_frequency"][key])).elements())
-        y=2-i
-        av,lo,hi=mean(arr),median(arr),arr[ceil(.95*len(arr))-1]
-        means[key]=av
-        c.hlines(y,lo,hi,color=color,lw=1.68,zorder=3)
-        c.vlines((lo,hi),y-.085,y+.085,color=color,lw=.84,zorder=3)
-        c.plot(av,y,marker=marker,mec=color,mew=1.06,mfc=color if i==2 else WHITE,ms=4.8,
-               ls="none",zorder=4)
-        c.text(.014,y+.25,label,transform=c.get_yaxis_transform(),color=INK,fontsize=SMALL_LABEL,
-               weight="bold")
-        if step>=7:
-            c.text(.943 if step>=11 else .970,y+.25,"0" if av==0 else f"{av:.2f}",transform=c.get_yaxis_transform(),
-                   color=color,ha="right",fontsize=SMALL_LABEL,weight="bold")
-    text(fig,.678,.232,"Point: mean · range: median to p95",size=SMALL_LABEL,color=SLATE)
-    if step>=8:
-        figline(fig,[.677,.967],[.207]*2,BOUND,.62)
-    text(fig,.678,.165,"No decision hit the 1,000-edge cap",size=SMALL_LABEL,color=SLATE)
-    if step>=10:
-        footer(fig,.674,.974,.101,f"{means['contingent-union']/means['two-call-union']:.1f}× mean work vs two-call",
-               color=VIOLET,step=step,size=SMALL_LABEL)
+    work = axes(fig, [.712, .432, .251, .369], grid="x", left=False)
+    work.set_xscale("symlog", linthresh=1, linscale=.71)
+    work.set(xlim=(-.12, 1120), ylim=(2.48, -.51), yticks=[],
+             xticks=(0, 1, 10, 100, 1000), xlabel="Edges per decision")
+    work.set_xticklabels(("0", "1", "10", "100", "1,000"))
+    work.xaxis.labelpad = 3
+    work.axvline(1000, color=NEUTRAL, lw=.81, ls=(0, (2.3, 2.3)), zorder=1)
+    means = {}
+    for row, (key, label, color, marker, _) in enumerate(ARMS):
+        values = values_from_frequency(data["expanded_edge_frequency"][key])
+        lo, hi, av = median(values), p95(values), mean(values)
+        means[key] = av
+        work.hlines(row+.13, lo, hi, color=color, lw=1.56, zorder=3)
+        work.vlines((lo, hi), row+.04, row+.22, color=color, lw=.91, zorder=3)
+        work.plot(av, row+.13, marker=marker, mfc=color if row == 2 else WHITE, mec=color,
+                  mew=1.08, ms=4.70, ls="none", clip_on=False, zorder=4)
+        work.text(0, row-.25, f"{label} · n = {len(values):,}", transform=work.get_yaxis_transform(),
+                  ha="left", va="center")
+        work.text(.969, row-.25, f"{av:.2f}" if av else "0", transform=work.get_yaxis_transform(),
+                  ha="right", va="center", color=color, weight="bold")
+    text(fig, .704, .281, "Mean marker · median–p95 range", color=NEUTRAL)
+    rule(fig, .704, .968, .253)
+    text(fig, .704, .204, "No decision hit the 1,000-edge cap", color=NEUTRAL)
+    ratio = means["contingent-union"]/means["two-call-union"]
+    text(fig, .704, .141, f"{ratio:.1f}× mean work vs two-call", color=BLUE, bold=True)
 
 
-DRAWERS={"load-retest":draw_calibration,"retirement":draw_withdrawal,
-         "budget-sweep":draw_budgets,"composition-replay":draw_composition}
+DRAWERS = {
+    "load-retest": draw_calibration,
+    "retirement": draw_withdrawal,
+    "budget-sweep": draw_budgets,
+    "composition-replay": draw_composition,
+}
+
+
+def check_inputs(data):
+    admission = data["load-retest"]
+    assert sum(admission["historical_counts"]) == 900
+    assert [sum(counts) for counts in admission["retest_counts"]] == [48, 192, 192]
+    expected_cells = {(block, members) for block in range(1, 5) for members in (1, 4, 8)}
+    cells = admission["cells"]
+    assert len(cells) == len(expected_cells)
+    assert {(block, members) for block, members, _ in cells} == expected_cells
+    assert sum(count for _, _, count in cells) == admission["retest_counts"][1][0]
+
+    retirement = data["retirement"]
+    assert len(retirement["opennhp"]["rows"]) == len(retirement["nftables"]["rows"]) == 5
+    assert all(5.90 <= lo < hi <= 6.155 for _, lo, hi in retirement["opennhp"]["rows"])
+    assert all(lo is None and 0 <= hi <= 151 for _, lo, hi in retirement["nftables"]["rows"])
+
+    budgets = data["budget-sweep"]
+    assert all(row["attempts"] == 384 and row["p95_wall_ms"] > int(budget)
+               for budget, rows in budgets["by_budget_ms"].items() for row in rows.values())
+    for result in budgets["paired_return_costs"].values():
+        assert sum(result["highs"]["all_return_lower_equal_higher"]) == 384
+        assert result["highs"]["both_within_lower_equal_higher"][::2] == [0, 0]
+
+    replay = data["composition-replay"]
+    for frequency in replay["exposure_frequency"].values():
+        assert all(0 < value <= 50 for value, _ in frequency)
+        assert sum(count for _, count in frequency) == 1152
+    pairs = dict(replay["paired_frequency"])
+    assert sum(pairs.values()) == 1112
+    assert [sum(n for v, n in pairs.items() if v < 0), pairs[0],
+            sum(n for v, n in pairs.items() if v > 0)] == replay["lower_tie_higher"]
+    assert all(0 <= v < 1000 for freq in replay["expanded_edge_frequency"].values() for v, _ in freq)
 
 
 def check_extent(fig):
     fig.canvas.draw()
-    renderer=fig.canvas.get_renderer()
-    canvas=fig.get_window_extent(renderer)
+    renderer = fig.canvas.get_renderer()
+    canvas = fig.get_window_extent(renderer)
     for artist in fig.findobj(Text):
         if not artist.get_visible() or not artist.get_text():
             continue
-        box=artist.get_window_extent(renderer)
-        if min(box.x0,box.y0,canvas.x1-box.x1,canvas.y1-box.y1)<-1:
+        box = artist.get_window_extent(renderer)
+        if min(box.x0, box.y0, canvas.x1-box.x1, canvas.y1-box.y1) < -1:
             raise ValueError(f"Text beyond canvas: {artist.get_text()!r} ({box.bounds})")
 
 
 def main():
-    cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--input",type=Path,default=Path(__file__).with_name("data.json"))
-    cli.add_argument("--output",type=Path,required=True)
-    cli.add_argument("--history",action="store_true")
-    args=cli.parse_args()
-    data=json.loads(args.input.read_bytes())
-    report_checks(data)
-    args.output.mkdir(exist_ok=True,parents=True)
-    for name,drawer in DRAWERS.items():
-        rounds=args.output/"rounds"/name
-        if args.history:
-            rounds.mkdir(exist_ok=True,parents=True)
-        for step in range(2,12) if args.history else (11,):
-            with plt.rc_context(RC):
-                fig=plt.figure(figsize=(WIDTH,HEIGHTS[name]),dpi=120)
-                drawer(fig,data[name],step)
-                check_extent(fig)
-                if args.history:
-                    fig.savefig(rounds/f"{step:02}.png",dpi=140)
-                if step==11:
-                    fig.savefig(args.output/f"{name}.pdf",metadata={"CreationDate":None,"ModDate":None})
-                    fig.savefig(args.output/f"{name}.svg",metadata={"Date":None})
-                    fig.savefig(args.output/f"{name}.png",dpi=215)
-                plt.close(fig)
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--input", type=Path, default=Path(__file__).with_name("data.json"))
+    cli.add_argument("--output", type=Path, required=True)
+    args = cli.parse_args()
+    data = json.loads(args.input.read_bytes())
+    check_inputs(data)
+    args.output.mkdir(exist_ok=True, parents=True)
+    for name, drawer in DRAWERS.items():
+        with plt.rc_context(RC):
+            fig = plt.figure(figsize=(WIDTH, HEIGHTS[name]), dpi=120)
+            drawer(fig, data[name])
+            check_extent(fig)
+            fig.savefig(args.output/f"{name}.pdf", metadata={"CreationDate": None, "ModDate": None})
+            fig.savefig(args.output/f"{name}.svg", metadata={"Date": None})
+            fig.savefig(args.output/f"{name}.png", dpi=215)
+            plt.close(fig)
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()

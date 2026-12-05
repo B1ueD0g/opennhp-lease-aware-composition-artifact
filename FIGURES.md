@@ -4,10 +4,10 @@ This index covers the six main and eight supplementary figures. PDFs in `figures
 
 | Panel set | SVG/PDF stem | Evidence or diagram type |
 | --- | --- | --- |
-| Fig. 1 | paired-audit | Business-equivalent routes, matched observation rule, and two native prior-lease conditions |
+| Fig. 1 | paired-audit | Business-equivalent routes, a matched-probe ledger, and native counts under two prior-lease conditions |
 | Fig. 2 | management | Online authorization, native enforcement, and independent measurement |
-| Fig. 3 | catalog-cost | Gateway policy encoding, installation and response under load |
-| Fig. 4 | native-binding | Paired native cohort exposure and task time |
+| Fig. 3 | catalog-cost | Gateway policy rules, installation and observed trace-p95 ranges under load |
+| Fig. 4 | native-binding | Paired native cohort exposure, direction counts and task time |
 | Fig. 5 | p2-workflows | Application receipts and matched fresh connections after cancellation |
 | Fig. 6 | anytime | Independent pruning-only budget comparison |
 | Fig. S1 | load-retest | Calibration and credential retest |

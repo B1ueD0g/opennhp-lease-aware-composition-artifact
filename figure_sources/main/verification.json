@@ -4,7 +4,7 @@
       507.6,
       174.24
     ],
-    "embedded_fonts": 2,
+    "embedded_fonts": 3,
     "editable_svg_text": true,
     "values_checked": [
       "4,096",
@@ -15,29 +15,37 @@
       "390",
       "153",
       "162",
+      "7/200",
+      "11/200",
+      "15/200",
       "15 ms"
-    ]
+    ],
+    "evidence_checked": "Nine primary rule counts, installation summaries, trace p95 ranges and timely-grant counts"
   },
   "native-binding": {
     "media_box_pt": [
       507.6,
       187.92
     ],
-    "embedded_fonts": 3,
+    "embedded_fonts": 4,
     "editable_svg_text": true,
     "values_checked": [
       "960 matched",
       "2,880 matched",
       "31.1%",
       "10.9%",
-      "61",
-      "42",
-      "80",
-      "413",
-      "368",
-      "240",
-      "95%"
-    ]
+      "61 (6.4%)",
+      "42 (4.4%)",
+      "80 (8.3%)",
+      "413 (14.3%)",
+      "368 (12.8%)",
+      "240 (8.3%)",
+      "95%",
+      "8 / 5 / 3",
+      "20 / 21 / 7",
+      "50,000"
+    ],
+    "evidence_checked": "Ticket rows, arm medians and completion, paired deltas and exact empirical bootstrap endpoints"
   },
   "p2-workflows": {
     "media_box_pt": [
@@ -47,14 +55,20 @@
     "embedded_fonts": 2,
     "editable_svg_text": true,
     "values_checked": [
+      "1.05 s",
+      "6.25 s",
+      "7.25 s",
       "40/40",
       "0/39",
       "0/37",
       "0/40",
-      "Connected / matched",
-      "Fresh TCP connections at three scheduled slots",
+      "connected / matched",
+      "64/64",
+      "32/32",
+      "3 unmatched",
       "Unmatched"
-    ]
+    ],
+    "evidence_checked": "All receipt and network cells match the frozen plot table; native match counts agree with retirement.json"
   },
   "anytime": {
     "media_box_pt": [
@@ -71,9 +85,11 @@
       "318",
       "261",
       "Exact on time",
+      "Emp. p95",
       "48 / 33",
       "24 / 9",
       "3 / 0"
-    ]
+    ],
+    "evidence_checked": "All 3,456 checkpoint rows re-tabulated for deadlines, gap quantiles and 25-ms scale counts"
   }
 }

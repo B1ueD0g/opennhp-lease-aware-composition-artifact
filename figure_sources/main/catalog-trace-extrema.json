@@ -1,0 +1,70 @@
+{
+  "source": "Reviewer artifact, data/catalog-policy.json, primary rows at 250 offered jobs/s",
+  "source_sha256": "7800705aeab7cde07554af0f9193a8a610957a4b84344e172ca017a6515b732e",
+  "response": "Min and max of five within-trace p95 values in ms; timely grants out of 200.",
+  "rows": [
+    {
+      "catalog_size": 128,
+      "representation": "singleton_objects",
+      "lo": 113.868155,
+      "hi": 187.425617,
+      "within_15_ms": 17
+    },
+    {
+      "catalog_size": 128,
+      "representation": "groups_of_eight",
+      "lo": 132.734285,
+      "hi": 196.247555,
+      "within_15_ms": 13
+    },
+    {
+      "catalog_size": 128,
+      "representation": "singleton_shared",
+      "lo": 169.242362,
+      "hi": 210.451693,
+      "within_15_ms": 14
+    },
+    {
+      "catalog_size": 1024,
+      "representation": "singleton_objects",
+      "lo": 149.879561,
+      "hi": 179.213453,
+      "within_15_ms": 9
+    },
+    {
+      "catalog_size": 1024,
+      "representation": "groups_of_eight",
+      "lo": 127.744333,
+      "hi": 186.004922,
+      "within_15_ms": 9
+    },
+    {
+      "catalog_size": 1024,
+      "representation": "singleton_shared",
+      "lo": 145.028554,
+      "hi": 203.248345,
+      "within_15_ms": 12
+    },
+    {
+      "catalog_size": 4096,
+      "representation": "singleton_objects",
+      "lo": 367.269057,
+      "hi": 427.996172,
+      "within_15_ms": 7
+    },
+    {
+      "catalog_size": 4096,
+      "representation": "groups_of_eight",
+      "lo": 119.985861,
+      "hi": 160.194104,
+      "within_15_ms": 11
+    },
+    {
+      "catalog_size": 4096,
+      "representation": "singleton_shared",
+      "lo": 131.611057,
+      "hi": 213.004349,
+      "within_15_ms": 15
+    }
+  ]
+}

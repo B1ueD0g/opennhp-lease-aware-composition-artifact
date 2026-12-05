@@ -1,6 +1,7 @@
 # OpenNHP TSC figure sources
 
-Use Python with Matplotlib, CairoSVG, and Pillow installed. The diagrams also require qpdf, Fontconfig (`fc-match`), and Arial or a metrically compatible font.
+Install the pinned Python plotting dependencies from `requirements.txt`. The diagrams also require qpdf, Fontconfig (`fc-match`), and Arial and Courier New or metrically compatible fonts. The main-figure audit also uses Poppler (`pdfinfo`, `pdftotext`, `pdffonts`, and `pdftoppm`).
+
 Run from the top of this source directory.
 
 ```sh
@@ -10,8 +11,8 @@ python3 -B supp_first/render.py --input supp_first/data.json --output rendered/s
 python3 -B supp_last/draw_s5_s8.py --plot-data supp_last/s5-s8.json --output rendered/supp_last
 ```
 
-The drawings use the included plot-ready tables. The editable SVG files keep text and geometry as vector objects. The diagrams are schematic except for the measured slope plot in Figure 1c. The accompanying manuscript PDFs embed the journal-sized vector exports. Use READMEs in the subdirectories for evidence and rendering details.
+The drawings use the included plot-ready tables. The editable SVG files keep text and geometry as vector objects. Figure 1 distinguishes an illustrative probe ledger from measured route counts in panel (c). The accompanying manuscript PDFs embed the journal-sized vector exports. Use READMEs in the subdirectories for evidence and rendering details.
 
-Across the collection, ocean blue (`#25466A`) highlights the paper’s method, mineral teal (`#28796E`) marks verified or retained state, and warm copper (`#B75D3F`) marks added reachability or residual access. Slate (`#68778B`), orchid (`#766593`), and amber (`#A27A37`) distinguish comparison arms and qualifiers. Shape, outline, and line style retain the major distinctions in monochrome. Layered geometry is reserved for the protocol schematics.
+Blue (`#235A73`) identifies the method or authorized decision flow. Teal (`#17665E`) marks prior or verified access and copper (`#A64B34`) marks added or residual access. Slate gray and plum distinguish comparators and auxiliary flows. All figure panels use muted rule lines, white space and direct labels. Shapes, line styles and outlines retain the empirical distinctions in gray.
 
-The native routing figure also reads `main/native-ticket-pairs.json`. This is a projection of the tagged public v1.2.0 native binding data, in source case order. Each row gives the number of matched slots followed by the added counts for fixed, lease-aware, and direct binding. The per-ticket strips compare lease-aware against fixed binding. All other result panels read the original plot inputs. `figure-audit.json` records the final exported dimensions and hashes.
+The native routing figure also reads `main/native-ticket-pairs.json`. This is a projection of the tagged public v1.2.0 native binding data, in source case order. Each row gives the number of matched slots followed by the added counts for fixed, lease-aware, and direct binding. The direction totals compare lease-aware against fixed binding. Figure 3 also reads `main/catalog-trace-extrema.json`, which records the observed range of per-trace p95 values under load and the exact count meeting the 15-ms reference. The other result panels use the frozen plotting inputs. `figure-audit.json` records the final exported dimensions and hashes. To verify the four quantitative main figures against the included projections, run `python3 -B main/audit_main.py --output rendered/main --preview rendered/audit --replay ..`.
