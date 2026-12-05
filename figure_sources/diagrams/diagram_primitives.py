@@ -123,6 +123,11 @@ class Art:
         shaft = pts[:-1] + [(bx, by)]
         self.path("M " + " L ".join(f"{value_str(a)} {value_str(b)}" for a, b in shaft),
                   color, width, dash=dash)
+        if dash:
+            # Dash phase may leave the last gap directly before the arrowhead.
+            # A short solid terminal segment makes their connection explicit.
+            link = min(2.8, d - head)
+            self.line(bx-ux*link, by-uy*link, bx, by, color, width)
         self.poly([(x,y),(x-ux*head-uy*side,y-uy*head+ux*side),
                    (x-ux*head+uy*side,y-uy*head-ux*side)], color)
         self.arrows.append({"start": pts[0], "tip": pts[-1], "head_length": head,
@@ -206,3 +211,4 @@ class Art:
                 assert x < 0.3 or y < 0.25, (label,label_other,round(x,2),round(y,2))
         return {"labels":len(self.texts),"min_pt":min(s for _,_,s in self.texts),
                 "arrows":len(self.arrows),"text_collisions":0}
+

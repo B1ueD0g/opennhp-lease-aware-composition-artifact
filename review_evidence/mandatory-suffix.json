@@ -1,0 +1,40 @@
+{
+  "128": {
+    "attempts_per_arm": 192,
+    "gap_delta": {
+      "equal": 167,
+      "narrower": 25
+    },
+    "arms": {
+      "original": {
+        "exact": 19,
+        "median_gap": 22.5,
+        "dominance_prunes": 6919
+      },
+      "mandatory": {
+        "exact": 20,
+        "median_gap": 22.5,
+        "dominance_prunes": 8382
+      }
+    }
+  },
+  "512": {
+    "attempts_per_arm": 192,
+    "gap_delta": {
+      "equal": 167,
+      "narrower": 25
+    },
+    "arms": {
+      "original": {
+        "exact": 46,
+        "median_gap": 16.0,
+        "dominance_prunes": 35741
+      },
+      "mandatory": {
+        "exact": 50,
+        "median_gap": 15.5,
+        "dominance_prunes": 40348
+      }
+    }
+  }
+}

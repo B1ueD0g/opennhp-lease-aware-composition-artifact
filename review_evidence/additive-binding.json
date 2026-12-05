@@ -1,0 +1,18 @@
+{
+  "sparse": {
+    "both_feasible": 96,
+    "tie": 39,
+    "sum_additive_cost": 3941,
+    "sum_union_cost": 3750,
+    "additive_lower": 3,
+    "union_lower": 54
+  },
+  "dense": {
+    "both_feasible": 96,
+    "tie": 19,
+    "sum_additive_cost": 8756,
+    "sum_union_cost": 8406,
+    "union_lower": 69,
+    "additive_lower": 8
+  }
+}

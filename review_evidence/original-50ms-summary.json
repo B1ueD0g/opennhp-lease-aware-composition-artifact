@@ -1,0 +1,11 @@
+{
+  "budget_ms": 50,
+  "all_returns": {
+    "highs_lower": 113,
+    "tie": 267,
+    "suffix_lower": 4
+  },
+  "jointly_timely": {
+    "tie": 63
+  }
+}

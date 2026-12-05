@@ -1,6 +1,6 @@
-# Released figures
+# Figures in the accompanying manuscript
 
-This index covers the six main and eight supplementary figures in the v1.2.0 figure edition. Vector PDFs and editable SVGs have the same stem in `figures/`. See the [reproduction commands](README.md#regenerate-the-figures) for all 14 figures.
+This index covers the six main and eight supplementary figures. PDFs in `figures/` and editable SVGs in `figure_sources/svg/` share the same stem. The `figures/` directory also exposes the same SVGs for direct download. [Figure-source instructions](figure_sources/README.md) link the plots to their inputs and document regeneration.
 
 | Panel set | SVG/PDF stem | Evidence or diagram type |
 | --- | --- | --- |

@@ -1,5 +1,4 @@
 {
-  "plot_projection": "render/s5-s8.json#reversal",
   "source_sha256": "1a69bed61b482125edf1663a414020a9107e8ddb5d98e109b7ad731e243eb2cb",
   "cases": {
     "P06": {
@@ -128,5 +127,6 @@
         3
       ]
     }
-  }
+  },
+  "plot_projection": "figure_sources/supp_last/s5-s8.json#reversal"
 }

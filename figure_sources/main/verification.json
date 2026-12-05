@@ -1,0 +1,79 @@
+{
+  "catalog-cost": {
+    "media_box_pt": [
+      507.6,
+      174.24
+    ],
+    "embedded_fonts": 2,
+    "editable_svg_text": true,
+    "values_checked": [
+      "4,096",
+      "512",
+      "236.18",
+      "8.47",
+      "1.15",
+      "390",
+      "153",
+      "162",
+      "15 ms"
+    ]
+  },
+  "native-binding": {
+    "media_box_pt": [
+      507.6,
+      187.92
+    ],
+    "embedded_fonts": 3,
+    "editable_svg_text": true,
+    "values_checked": [
+      "960 matched",
+      "2,880 matched",
+      "31.1%",
+      "10.9%",
+      "61",
+      "42",
+      "80",
+      "413",
+      "368",
+      "240",
+      "95%"
+    ]
+  },
+  "p2-workflows": {
+    "media_box_pt": [
+      507.6,
+      178.56
+    ],
+    "embedded_fonts": 2,
+    "editable_svg_text": true,
+    "values_checked": [
+      "40/40",
+      "0/39",
+      "0/37",
+      "0/40",
+      "Connected / matched",
+      "Fresh TCP connections at three scheduled slots",
+      "Unmatched"
+    ]
+  },
+  "anytime": {
+    "media_box_pt": [
+      507.6,
+      181.44
+    ],
+    "embedded_fonts": 3,
+    "editable_svg_text": true,
+    "values_checked": [
+      "239",
+      "177",
+      "267",
+      "215",
+      "318",
+      "261",
+      "Exact on time",
+      "48 / 33",
+      "24 / 9",
+      "3 / 0"
+    ]
+  }
+}
